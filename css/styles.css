@@ -515,6 +515,11 @@ button {
   margin-bottom: 0;
 }
 
+/* A part that follows a gallery keeps its distance from the pictures */
+.mini-gallery + .project-section {
+  margin-top: var(--space-6);
+}
+
 /* More projects: short entries below the case studies */
 .more-project {
   padding: var(--space-4) 0;
