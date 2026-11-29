@@ -530,6 +530,11 @@ button {
   margin-bottom: 0;
 }
 
+/* Case studies: space between an intro paragraph and the list that follows it */
+.project-section p + .project-goals {
+  margin-top: var(--space-3);
+}
+
 /* Gallery Title */
 .gallery-title {
   font-size: 1.125rem;
