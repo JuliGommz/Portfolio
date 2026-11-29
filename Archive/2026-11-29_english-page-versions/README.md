@@ -41,6 +41,11 @@ when the files were saved.
   and scripts load from the site folder.
 - The stylesheet link points to the stylesheet saved in this folder.
 
+File 3 has one more difference. Its two card pictures were renamed in
+`media/images/` later the same day, to follow the naming rule of that
+folder. So file 3 uses its own copies, which lie in this folder:
+`soggymoggy-menu-thumbnail.png` and `mindsetplay-wide-thumbnail.jpg`.
+
 ## Pictures and videos
 
 No picture file was removed from `media/images/`. All pictures that the three
