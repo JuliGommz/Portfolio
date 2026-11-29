@@ -507,9 +507,11 @@ button {
   opacity: 0.85;
 }
 
-/* Notice inside the card header: sits close under the subtitle */
+/* Notice inside the card header: sits under the subtitle.
+   The gap is a relative unit (1.5rem), so it follows the base font size:
+   about 20px on desktop (base 13px) and 24px on phones (base 16px). */
 .featured-project__heading .wip-banner {
-  margin-top: var(--space-2);
+  margin-top: var(--space-6);
   margin-bottom: 0;
 }
 
