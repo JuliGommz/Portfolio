@@ -507,6 +507,12 @@ button {
   opacity: 0.85;
 }
 
+/* Notice inside the card header: sits close under the subtitle */
+.featured-project__heading .wip-banner {
+  margin-top: var(--space-2);
+  margin-bottom: 0;
+}
+
 /* Full-width banner variant of featured-project (spans both grid columns on desktop) */
 @media (min-width: 1024px) {
   .featured-project--banner {
