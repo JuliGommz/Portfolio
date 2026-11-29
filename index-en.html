@@ -30,7 +30,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
     <!-- Stylesheet -->
-    <link rel="stylesheet" href="css/styles.css?v=20260220l">
+    <link rel="stylesheet" href="css/styles.css?v=20260223">
 </head>
 
 <body>
@@ -160,6 +160,85 @@
             </div>
 
             <div class="featured-projects-grid">
+                <!-- Featured Project: Soggy Moggy (full-width banner) -->
+                <article class="featured-project featured-project--banner" id="soggy-moggy">
+                    <div class="featured-project__header">
+                        <div class="featured-project__image">
+                            <img src="media/images/soggymoggy-thumbnail.png" alt="Soggy Moggy pixel art screenshot showing the cat character mid-jump" class="featured-thumbnail">
+                        </div>
+                        <div class="featured-project__heading">
+                            <h3 class="featured-project__title"><span class="game-name">Soggy Moggy</span> <span class="project-meta-inline">| Browser Game | JavaScript/Canvas | 2026</span></h3>
+                            <p class="featured-project__subtitle">Vertical platformer with handcrafted pixel art across three levels</p>
+                        </div>
+                    </div>
+                    <div class="featured-project__content">
+                        <div class="wip-banner wip-banner--academic">
+                            <span class="wip-banner__icon">i</span>
+                            <span class="wip-banner__text">Academic final project. Not for commercial use.</span>
+                        </div>
+                        <div class="featured-project__text">
+                            <p class="featured-project__description">
+                                A cat jumps from platform to platform, escaping a rising threat from
+                                below. Three levels, three hazards: smog in the city, electricity in
+                                the elevator shaft, flooding at the lighthouse. Every jump is a
+                                deliberate decision. No auto-bounce, no autopilot. Wasps as enemies,
+                                one balloon per level grants an extra life. About 5 to 10 minutes
+                                per run.
+                            </p>
+
+                            <div class="project-section collapsible details-section">
+                                <h4 class="collapsible-header details-header">More Info <span class="toggle-icon">&#9660;</span></h4>
+                                <div class="collapsible-content">
+
+                                    <div class="project-section collapsible">
+                                        <h4 class="collapsible-header">Concept: <span class="toggle-icon">&#9660;</span></h4>
+                                        <div class="collapsible-content">
+                                            <ul class="project-goals">
+                                                <li><strong>Deliberate movement instead of auto-bounce:</strong> Every jump is a decision. No pinball effect like Doodle Jump.</li>
+                                                <li><strong>Three levels, three threats:</strong> City with smog, elevator shaft with electric shock, lighthouse with flood. Each level has its own high-risk element.</li>
+                                                <li><strong>Hand-drawn pixel art:</strong> Backgrounds, characters, and animations created in Pixelorama, spritesheets assembled in Photoshop.</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+
+                                    <div class="project-section collapsible">
+                                        <h4 class="collapsible-header">Mechanics &amp; Controls: <span class="toggle-icon">&#9660;</span></h4>
+                                        <div class="collapsible-content">
+                                            <ul class="project-goals">
+                                                <li><strong>Manual jump:</strong> Spacebar or left click. No autopilot.</li>
+                                                <li><strong>Wasps as enemies:</strong> Stomp to kill, contact costs a life.</li>
+                                                <li><strong>One balloon per level:</strong> Collectible that grants an extra life.</li>
+                                                <li><strong>Keyboard and mouse supported in parallel:</strong> A/D or arrow keys to move, Z or right click for action, Esc to pause.</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+
+                                    <div class="project-section collapsible">
+                                        <h4 class="collapsible-header">Tech Stack &amp; Highlights: <span class="toggle-icon">&#9660;</span></h4>
+                                        <div class="collapsible-content">
+                                            <ul class="project-goals">
+                                                <li><strong>Vanilla JavaScript ES2022+:</strong> No build step, no external bundlers.</li>
+                                                <li><strong>HTML Canvas 2D:</strong> 480x640 pixels in portrait format.</li>
+                                                <li><strong>React via UMD bundles:</strong> Overlay screens (Start, Pause, Game Over) without JSX, because Babel-standalone blocks XHR on file://.</li>
+                                                <li><strong>15 flat JS modules:</strong> Clearly separated responsibilities.</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+
+                                    <p class="project-github-link"><a href="https://github.com/JuliGommz/soggy-moggy" target="_blank" rel="noopener noreferrer"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg> GitHub</a></p>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-cta-group">
+                        <a href="https://juligommz.github.io/soggy-moggy/" target="_blank" rel="noopener noreferrer" class="btn btn--primary">
+                            Play Now
+                        </a>
+                    </div>
+                </article>
+
                 <!-- Featured Project #1: mind.set.play -->
                 <article class="featured-project">
                     <div class="featured-project__header">
@@ -180,42 +259,44 @@
                                 with group coaching, 4-6 hour full workshop for 6-18 participants.
                             </p>
 
-                            <div class="project-section collapsible">
-                                <h4 class="collapsible-header">The Problem: <span class="toggle-icon">▼</span></h4>
+                            <div class="project-section collapsible details-section">
+                                <h4 class="collapsible-header details-header">More Info <span class="toggle-icon">&#9660;</span></h4>
                                 <div class="collapsible-content">
-                                    <p>
-                                        A previous attempt to turn VORSPRUNGatwork's consulting approach
-                                        into an experiential simulation game failed despite five-figure
-                                        investment. The team was skeptical about game-based learning.
-                                        I got the project without knowing this history.
-                                    </p>
-                                </div>
-                            </div>
 
-                            <div class="project-section collapsible">
-                                <h4 class="collapsible-header">My Solution: <span class="toggle-icon">▼</span></h4>
-                                <div class="collapsible-content">
-                                    <p>
-                                        Iterative development with continuous stakeholder feedback.
-                                        Role-switching mechanics combined with VUCA event simulation.
-                                        Players directly experience how personal mindset and team
-                                        dynamics work under pressure.
-                                    </p>
-                                </div>
-                            </div>
+                                    <div class="project-section collapsible">
+                                        <h4 class="collapsible-header">The Problem: <span class="toggle-icon">▼</span></h4>
+                                        <div class="collapsible-content">
+                                            <p>
+                                                A previous attempt to turn VORSPRUNGatwork's consulting approach
+                                                into an experiential simulation game failed despite five-figure
+                                                investment. The team was skeptical about game-based learning.
+                                                I got the project without knowing this history.
+                                            </p>
+                                        </div>
+                                    </div>
 
-                            <div class="project-section collapsible">
-                                <h4 class="collapsible-header">Result: <span class="toggle-icon">▼</span></h4>
-                                <div class="collapsible-content">
-                                    <p>
-                                        Successfully deployed in corporate training sessions. From skeptical
-                                        team to working product. Creative perspective shifts solve problems
-                                        where conventional approaches fail.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                                    <div class="project-section collapsible">
+                                        <h4 class="collapsible-header">My Solution: <span class="toggle-icon">▼</span></h4>
+                                        <div class="collapsible-content">
+                                            <p>
+                                                Iterative development with continuous stakeholder feedback.
+                                                Role-switching mechanics combined with VUCA event simulation.
+                                                Players directly experience how personal mindset and team
+                                                dynamics work under pressure.
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <div class="project-section collapsible">
+                                        <h4 class="collapsible-header">Result: <span class="toggle-icon">▼</span></h4>
+                                        <div class="collapsible-content">
+                                            <p>
+                                                Successfully deployed in corporate training sessions. From skeptical
+                                                team to working product. Creative perspective shifts solve problems
+                                                where conventional approaches fail.
+                                            </p>
+                                        </div>
+                                    </div>
 
                     <!-- Gallery -->
                     <div class="project-gallery collapsible">
@@ -249,6 +330,11 @@
                         </blockquote>
                     </div>
 
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
                     <!-- VORSPRUNGatwork CTA -->
                     <div class="project-cta-group">
                         <a href="https://vorsprungat.work/leistungen/mind-set-play/" target="_blank" rel="noopener" class="btn btn--secondary">
@@ -269,6 +355,10 @@
                         </div>
                     </div>
                     <div class="featured-project__content">
+                        <div class="wip-banner">
+                            <span class="wip-banner__icon">◆</span>
+                            <span class="wip-banner__text">Project in active development</span>
+                        </div>
                         <div class="featured-project__text">
                             <p class="featured-project__description">
                                 Cognitio is a trait-based decision framework for game characters.
@@ -278,36 +368,45 @@
                                 no external dependencies, usable without code.
                             </p>
 
-                            <div class="project-section collapsible">
-                                <h4 class="collapsible-header">Design Challenge: <span class="toggle-icon">&#9660;</span></h4>
+                            <div class="project-section collapsible details-section">
+                                <h4 class="collapsible-header details-header">More Info <span class="toggle-icon">&#9660;</span></h4>
                                 <div class="collapsible-content">
-                                    <ul class="project-goals">
-                                        <li><strong>Personality as a basis for decisions:</strong> Behavior Trees and State Machines reliably control agent behavior at the action level. Why one character decides differently than another in the same situation is not represented there. Advancing the decision-making behavior of agents (Player/NPCs) and bringing it closer to human decision patterns is the central design challenge.</li>
-                                        <li><strong>Technical feasibility:</strong> A more realistic personality model processes many traits across multiple stages. Implementing this under the real-time conditions of a game, with limited computing power and a fixed frame budget, determines whether the approach is practically viable or remains theoretical.</li>
-                                        <li><strong>Comprehensibility and integration:</strong> Personality in games involves many factors simultaneously and requires connections to different components of a game engine. Building a system with this scope that remains comprehensible and easy to integrate is a design challenge in its own right.</li>
-                                    </ul>
-                                </div>
-                            </div>
 
-                            <div class="project-section collapsible">
-                                <h4 class="collapsible-header">My Approach: <span class="toggle-icon">&#9660;</span></h4>
-                                <div class="collapsible-content">
-                                    <ul class="project-goals">
-                                        <li><strong>Personality profile:</strong> Each character receives a profile during development from four psychological categories: emotional, social, cognitive, and moral. The system derives its decisions from this profile.</li>
-                                        <li><strong>Autonomous interpretation:</strong> The goal is that new situations don't require new scripts, because the character interprets them on its own.</li>
-                                    </ul>
-                                </div>
-                            </div>
+                                    <div class="project-section collapsible">
+                                        <h4 class="collapsible-header">Design Challenge: <span class="toggle-icon">&#9660;</span></h4>
+                                        <div class="collapsible-content">
+                                            <ul class="project-goals">
+                                                <li><strong>Personality as a basis for decisions:</strong> Behavior Trees and State Machines reliably control agent behavior at the action level. Why one character decides differently than another in the same situation is not represented there. Advancing the decision-making behavior of agents (Player/NPCs) and bringing it closer to human decision patterns is the central design challenge.</li>
+                                                <li><strong>Technical feasibility:</strong> A more realistic personality model processes many traits across multiple stages. Implementing this under the real-time conditions of a game, with limited computing power and a fixed frame budget, determines whether the approach is practically viable or remains theoretical.</li>
+                                                <li><strong>Comprehensibility and integration:</strong> Personality in games involves many factors simultaneously and requires connections to different components of a game engine. Building a system with this scope that remains comprehensible and easy to integrate is a design challenge in its own right.</li>
+                                            </ul>
+                                        </div>
+                                    </div>
 
-                            <div class="project-section collapsible">
-                                <h4 class="collapsible-header">Project Goals: <span class="toggle-icon">&#9660;</span></h4>
-                                <div class="collapsible-content">
-                                    <ul class="project-goals">
-                                        <li><strong>Transparency:</strong> Every decision outputs a full score breakdown. Developers can debug and predict character behavior.</li>
-                                        <li><strong>Performance:</strong> The LOD system scales evaluation depth by relevance across three tiers (Full / Reduced / Minimal) and targets 200 concurrent agents at 60 fps.</li>
-                                        <li><strong>No-Code Configuration:</strong> The core product is designed for code-free setup. Characters, context, and connections can be configured via the Unity Inspector without requiring C# knowledge.</li>
-                                        <li><strong>Extensibility:</strong> For custom requirements, direct access to the decision logic is available. Custom evaluators, trait definitions, and algorithms can be integrated without modifying the core framework.</li>
-                                    </ul>
+                                    <div class="project-section collapsible">
+                                        <h4 class="collapsible-header">My Approach: <span class="toggle-icon">&#9660;</span></h4>
+                                        <div class="collapsible-content">
+                                            <ul class="project-goals">
+                                                <li><strong>Personality profile:</strong> Each character receives a profile during development from four psychological categories: emotional, social, cognitive, and moral. The system derives its decisions from this profile.</li>
+                                                <li><strong>Autonomous interpretation:</strong> The goal is that new situations don't require new scripts, because the character interprets them on its own.</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+
+                                    <div class="project-section collapsible">
+                                        <h4 class="collapsible-header">Project Goals: <span class="toggle-icon">&#9660;</span></h4>
+                                        <div class="collapsible-content">
+                                            <ul class="project-goals">
+                                                <li><strong>Transparency:</strong> Every decision outputs a full score breakdown. Developers can debug and predict character behavior.</li>
+                                                <li><strong>Performance:</strong> The LOD system scales evaluation depth by relevance across three tiers (Full / Reduced / Minimal) and targets 200 concurrent agents at 60 fps.</li>
+                                                <li><strong>No-Code Configuration:</strong> The core product is designed for code-free setup. Characters, context, and connections can be configured via the Unity Inspector without requiring C# knowledge.</li>
+                                                <li><strong>Extensibility:</strong> For custom requirements, direct access to the decision logic is available. Custom evaluators, trait definitions, and algorithms can be integrated without modifying the core framework.</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+
+                                    <p class="project-github-link"><a href="https://github.com/JuliGommz/CognitionAI" target="_blank" rel="noopener noreferrer"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg> GitHub</a></p>
+
                                 </div>
                             </div>
                         </div>
@@ -360,6 +459,7 @@
                             </div>
                         </div>
                     </div>
+                    <p class="project-github-link"><a href="https://github.com/JuliGommz/Journey_v3_0" target="_blank" rel="noopener noreferrer"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg> GitHub</a></p>
                 </div>
 
                 <div class="project-mini">
@@ -412,6 +512,7 @@
                             </div>
                         </div>
                     </div>
+                    <p class="project-github-link"><a href="https://github.com/JuliGommz/Chest-Quest" target="_blank" rel="noopener noreferrer"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg> GitHub</a></p>
                 </div>
 
                 <div class="project-mini">
@@ -438,6 +539,7 @@
                             </div>
                         </div>
                     </div>
+                    <p class="project-github-link"><a href="https://github.com/JuliGommz/Showroom_Tango" target="_blank" rel="noopener noreferrer"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg> GitHub</a></p>
                 </div>
 
                 <div class="approach-card">
@@ -503,10 +605,10 @@
                     </div>
                     <div class="contact-details-right">
                         <p><strong>LinkedIn:</strong><br><a href="https://linkedin.com/in/julian-gomez-hd" target="_blank" rel="noopener noreferrer">linkedin.com/in/julian-gomez-hd</a></p>
-                        <p><strong>GitHub:</strong><br><a href="https://github.com/JuliGommz" target="_blank" rel="noopener noreferrer">github.com/JuliGommz</a></p>
                     </div>
                     <div class="contact-cta">
                         <a href="mailto:juliangomez@gmx.de" class="btn btn--primary">Send Message</a>
+                        <a href="https://github.com/JuliGommz" class="btn btn--secondary" target="_blank" rel="noopener noreferrer">GitHub</a>
                     </div>
                 </div>
             </div>

@@ -389,6 +389,45 @@ button {
   /* Text column */
 }
 
+.project-github-link {
+  margin-top: var(--space-8);
+}
+
+/* Override .project-mini p { margin: 0 } — higher specificity fixes the gap */
+.project-mini .project-github-link {
+  margin-top: var(--space-6);
+  text-align: right;
+}
+
+.project-github-link a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  padding: 0.3rem 0.85rem;
+  border: 1.5px solid var(--accent-primary);
+  border-radius: 4px;
+  color: var(--accent-primary);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color var(--transition-base), color var(--transition-base);
+}
+
+.project-github-link a:hover {
+  background-color: var(--accent-primary);
+  color: var(--text-inverse);
+  text-decoration: none;
+}
+
+.project-mini .project-github-note {
+  margin-top: var(--space-2);
+  text-align: right;
+  font-size: 0.75rem;
+  font-style: italic;
+  color: var(--text-secondary);
+  opacity: 0.75;
+}
+
 /* Featured Project Title */
 .featured-project__title {
   font-size: 1.5rem;
@@ -425,6 +464,54 @@ button {
   font-size: 0.9375rem;
   line-height: 1.7;
   color: var(--text-secondary);
+}
+
+/* WIP Banner */
+.wip-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.75rem;
+  margin-bottom: var(--space-4);
+  font-size: 0.75rem;
+  font-family: var(--font-sans);
+  letter-spacing: 0.04em;
+  color: var(--accent-primary);
+  background: rgba(139, 111, 71, 0.06);
+  border: 1px solid rgba(139, 111, 71, 0.15);
+  border-radius: var(--radius-full);
+}
+
+.wip-banner__icon {
+  font-size: 0.5rem;
+  opacity: 0.7;
+}
+
+.wip-banner__text {
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+/* Academic disclaimer variant: neutral info tone instead of in-progress accent */
+.wip-banner--academic {
+  color: var(--text-secondary);
+  background: var(--bg-secondary);
+  border-color: var(--bg-secondary);
+}
+
+.wip-banner--academic .wip-banner__icon {
+  font-size: 0.875rem;
+  font-style: italic;
+  font-weight: 700;
+  font-family: Georgia, "Times New Roman", serif;
+  opacity: 0.85;
+}
+
+/* Full-width banner variant of featured-project (spans both grid columns on desktop) */
+@media (min-width: 1024px) {
+  .featured-project--banner {
+    grid-column: 1 / -1;
+  }
 }
 
 .project-goals {
@@ -876,9 +963,19 @@ button {
   line-height: 1.7;
 }
 
-.collapsible.active .collapsible-content {
+.collapsible.active > .collapsible-content {
   max-height: 1500px;
   padding-bottom: var(--space-4);
+}
+
+/* Master collapse: separator line + increased max-height for nested content */
+.details-section > .collapsible-header {
+  border-top: 1px solid var(--bg-secondary);
+  margin-top: var(--space-4);
+}
+
+.details-section.collapsible.active > .collapsible-content {
+  max-height: 6000px;
 }
 
 /* PROJECT MINI CARDS */
