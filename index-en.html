@@ -188,44 +188,77 @@
                             <span class="wip-banner__text">Academic final project. Not for commercial use.</span>
                         </div>
                         <div class="featured-project__text">
-                            <p class="featured-project__description">
-                                A cat jumps from platform to platform, escaping a rising threat from
-                                below. Three levels, three hazards: smog in the city, electricity in
-                                the elevator shaft, flooding at the lighthouse. Every jump is a
-                                deliberate decision. No auto-bounce, no autopilot. Wasps as enemies,
-                                one balloon per level grants an extra life. About 5 to 10 minutes
-                                per run.
-                            </p>
-
-                            <div class="project-section collapsible details-section">
-                                <h4 class="collapsible-header details-header">More Info <span class="toggle-icon">&#9660;</span></h4>
+                            <!-- Case study, part 1 of 4: Overview (what it is, how it plays, format, role) -->
+                            <div class="project-section collapsible active">
+                                <h4 class="collapsible-header">Overview: <span class="toggle-icon">&#9660;</span></h4>
                                 <div class="collapsible-content">
+                                    <p>
+                                        A vertical platformer in the browser. A stuffed cat jumps from platform
+                                        to platform, escaping a rising threat from below.
+                                    </p>
+                                    <ul class="project-goals">
+                                        <li><strong>Gameplay:</strong> Three levels, three hazards: smog in the city, electricity in the elevator shaft, flooding at the lighthouse. Every jump is a deliberate decision, with no auto-bounce and no pinball effect. Wasps are the enemies: stomp to defeat them, contact costs a life. One balloon per level grants an extra life. Three difficulty levels.</li>
+                                        <li><strong>Controls:</strong> A/D or arrow keys to move, Space or left click to jump, Z or right click for action, Esc to pause. Keyboard and mouse work in parallel.</li>
+                                        <li><strong>Format:</strong> Browser game, about 5 to 10 minutes per run.</li>
+                                        <li><strong>Role:</strong> Solo project: concept, game design, pixel art, and build, with AI support as a pair-programming partner.</li>
+                                    </ul>
+                                </div>
+                            </div>
 
-                                    <div class="project-section collapsible">
-                                        <h4 class="collapsible-header">Concept: <span class="toggle-icon">&#9660;</span></h4>
+                            <div class="case-study">
+                                <div>
+
+                                    <!-- Case study, part 2 of 4: Problem -->
+                                    <div class="project-section collapsible active">
+                                        <h4 class="collapsible-header">Problem: <span class="toggle-icon">&#9660;</span></h4>
                                         <div class="collapsible-content">
+                                            <p>
+                                                The final project of the two-year program came with a fixed brief:
+                                                a casual web game on the theme "Plush Toy Combat", built in HTML5,
+                                                CSS3, and JavaScript, in a working period of seven weeks.
+                                            </p>
                                             <ul class="project-goals">
-                                                <li><strong>Deliberate movement instead of auto-bounce:</strong> Every jump is a decision. No pinball effect like Doodle Jump.</li>
-                                                <li><strong>Three levels, three threats:</strong> City with smog, elevator shaft with electric shock, lighthouse with flood. Each level has its own high-risk element.</li>
-                                                <li><strong>Hand-drawn pixel art:</strong> Backgrounds, characters, and animations created in Pixelorama, spritesheets assembled in Photoshop.</li>
+                                                <li><strong>Required scope:</strong> A game design document, own media, the game loop, level and interaction design, balancing, tuned controls, locally stored scores, and a gameplay video.</li>
+                                                <li><strong>Assessment:</strong> Three equal parts: game design and project management, assets and level design, programming.</li>
+                                                <li><strong>Technical limit:</strong> The game had to start from a USB stick by double-click, without a server.</li>
+                                                <li><strong>Design question:</strong> How to answer a combat theme with a warm pixel world. The change of direction was agreed with the instructor.</li>
                                             </ul>
                                         </div>
                                     </div>
 
-                                    <div class="project-section collapsible">
-                                        <h4 class="collapsible-header">Mechanics &amp; Controls: <span class="toggle-icon">&#9660;</span></h4>
+                                    <!-- Case study, part 3 of 4: Process -->
+                                    <div class="project-section collapsible active">
+                                        <h4 class="collapsible-header">Process: <span class="toggle-icon">&#9660;</span></h4>
                                         <div class="collapsible-content">
-                                            <ul class="project-goals">
-                                                <li><strong>Manual jump:</strong> Spacebar or left click. No autopilot.</li>
-                                                <li><strong>Wasps as enemies:</strong> Stomp to kill, contact costs a life.</li>
-                                                <li><strong>One balloon per level:</strong> Collectible that grants an extra life.</li>
-                                                <li><strong>Keyboard and mouse supported in parallel:</strong> A/D or arrow keys to move, Z or right click for action, Esc to pause.</li>
-                                            </ul>
+                                            <p>
+                                                Built in nine phases, each on its own Git branch and each following
+                                                the same cycle: understand, check assumptions, plan, execute, verify.
+                                                A daily work log documented the progress.
+                                            </p>
+                                            <ol class="project-goals">
+                                                <li><strong>Concept and planning:</strong> Game design document and project plan at the start.</li>
+                                                <li><strong>Art pipeline:</strong> Pixel art drawn in Pixelorama, spritesheets assembled in Photoshop, dialogue bubbles drawn in Illustrator, assets processed with Python scripts.</li>
+                                                <li><strong>Build:</strong> Plain JavaScript on HTML Canvas, without a framework or build tool, because of the USB limit. AI served as a pair-programming partner; all code was reviewed and integrated before use.</li>
+                                                <li><strong>Review and rework:</strong> A review after three weeks brought four feedback points from the instructor. All four were implemented, including a new theme for one level, for which finished sprites were discarded.</li>
+                                                <li><strong>Balancing and cleanup:</strong> Three difficulty levels tuned through playtests, followed by a code quality pass.</li>
+                                            </ol>
+                                        </div>
+                                    </div>
+
+                                    <!-- Case study, part 4 of 4: Outcome -->
+                                    <div class="project-section collapsible active">
+                                        <h4 class="collapsible-header">Outcome: <span class="toggle-icon">&#9660;</span></h4>
+                                        <div class="collapsible-content">
+                                            <p>
+                                                A complete, playable browser game: three levels, three difficulty
+                                                levels, sound, and a dialogue system. Delivered with a game design
+                                                document, a daily work log, and a media catalog.
+                                            </p>
                                         </div>
                                     </div>
 
                                     <div class="project-section collapsible">
-                                        <h4 class="collapsible-header">Tech Stack &amp; Highlights: <span class="toggle-icon">&#9660;</span></h4>
+                                        <h4 class="collapsible-header">Tech Stack: <span class="toggle-icon">&#9660;</span></h4>
                                         <div class="collapsible-content">
                                             <ul class="project-goals">
                                                 <li><strong>Development:</strong> Built with AI-supported prototyping.</li>
