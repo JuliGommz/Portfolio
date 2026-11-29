@@ -515,6 +515,58 @@ button {
   margin-bottom: 0;
 }
 
+/* Case-study card header: picture on the left, title block on the right.
+   Same arrangement as the training project cards (.project-mini).
+   The bottom border is the separator line above the first part (Overview). */
+.featured-project--banner .featured-project__header {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  column-gap: var(--space-4);
+  align-items: start;
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--bg-secondary);
+}
+
+.featured-project--banner .featured-project__image {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.featured-project--banner .featured-project__heading {
+  grid-column: 2;
+  grid-row: 1;
+  order: 0;
+}
+
+.featured-project--banner .featured-thumbnail {
+  width: 100%;
+  max-width: 200px;
+  height: auto;
+  border-radius: var(--radius-sm);
+}
+
+/* Phones and tablets: title block first, picture in full width below it */
+@media (max-width: 768px) {
+  .featured-project--banner .featured-project__header {
+    grid-template-columns: 1fr;
+    row-gap: var(--space-4);
+  }
+
+  .featured-project--banner .featured-project__heading {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .featured-project--banner .featured-project__image {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .featured-project--banner .featured-thumbnail {
+    max-width: 100%;
+  }
+}
+
 /* Full-width banner variant of featured-project (spans both grid columns on desktop) */
 @media (min-width: 1024px) {
   .featured-project--banner {
