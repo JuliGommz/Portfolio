@@ -515,6 +515,29 @@ button {
   margin-bottom: 0;
 }
 
+/* More projects: short entries below the case studies */
+.more-project {
+  padding: var(--space-4) 0;
+  border-top: 1px solid var(--bg-secondary);
+}
+
+.more-project__title {
+  font-size: 1.125rem;
+  color: var(--accent-primary);
+  margin-bottom: var(--space-2);
+}
+
+.more-project__text {
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.more-project .project-github-link {
+  margin-top: var(--space-3);
+}
+
 /* Case-study card header: picture on the left, title block on the right.
    Same arrangement as the training project cards (.project-mini).
    The bottom border is the separator line above the first part (Overview). */

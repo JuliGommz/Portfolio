@@ -603,150 +603,34 @@
                     </div>
                 </article>
 
-                <!-- Featured Project: Cognitio -->
-                <article class="featured-project" id="cognitio">
-                    <div class="featured-project__header">
-                        <div class="featured-project__image">
-                            <img src="media/images/cognitio-thumbnail.svg" alt="Cognitio neural graph logo" class="featured-thumbnail">
-                        </div>
-                        <div class="featured-project__heading">
-                            <h3 class="featured-project__title"><span class="game-name">Cognitio</span> <span class="project-meta-inline">| Game AI | Unity/C# | 2025</span></h3>
-                            <p class="featured-project__subtitle">Trait-based decision framework for personality-driven game characters</p>
-                        </div>
-                    </div>
-                    <div class="featured-project__content">
-                        <div class="wip-banner">
-                            <span class="wip-banner__icon">◆</span>
-                            <span class="wip-banner__text">Project in active development</span>
-                        </div>
-                        <div class="featured-project__text">
-                            <p class="featured-project__description">
-                                Cognitio is a trait-based decision framework for game characters.
-                                Each agent receives a psychological profile of 45 personality traits
-                                and makes decisions on its own. Two characters in the same situation,
-                                with different personalities, act differently. Built with Unity 6,
-                                no external dependencies, usable without code.
-                            </p>
-
-                            <div class="project-section collapsible details-section">
-                                <h4 class="collapsible-header details-header">More Info <span class="toggle-icon">&#9660;</span></h4>
-                                <div class="collapsible-content">
-
-                                    <div class="project-section collapsible">
-                                        <h4 class="collapsible-header">Design Challenge: <span class="toggle-icon">&#9660;</span></h4>
-                                        <div class="collapsible-content">
-                                            <ul class="project-goals">
-                                                <li><strong>Personality as a basis for decisions:</strong> Behavior Trees and State Machines reliably control agent behavior at the action level. Why one character decides differently than another in the same situation is not represented there. Advancing the decision-making behavior of agents (Player/NPCs) and bringing it closer to human decision patterns is the central design challenge.</li>
-                                                <li><strong>Technical feasibility:</strong> A more realistic personality model processes many traits across multiple stages. Implementing this under the real-time conditions of a game, with limited computing power and a fixed frame budget, determines whether the approach is practically viable or remains theoretical.</li>
-                                                <li><strong>Comprehensibility and integration:</strong> Personality in games involves many factors simultaneously and requires connections to different components of a game engine. Building a system with this scope that remains comprehensible and easy to integrate is a design challenge in its own right.</li>
-                                            </ul>
-                                        </div>
-                                    </div>
-
-                                    <div class="project-section collapsible">
-                                        <h4 class="collapsible-header">Approach: <span class="toggle-icon">&#9660;</span></h4>
-                                        <div class="collapsible-content">
-                                            <ul class="project-goals">
-                                                <li><strong>Personality profile:</strong> Each character receives a profile during development from four psychological categories: emotional, social, cognitive, and moral. The system derives its decisions from this profile.</li>
-                                                <li><strong>Autonomous interpretation:</strong> The goal is that new situations don't require new scripts, because the character interprets them on its own.</li>
-                                            </ul>
-                                        </div>
-                                    </div>
-
-                                    <div class="project-section collapsible">
-                                        <h4 class="collapsible-header">Project Goals: <span class="toggle-icon">&#9660;</span></h4>
-                                        <div class="collapsible-content">
-                                            <ul class="project-goals">
-                                                <li><strong>Transparency:</strong> Every decision outputs a full score breakdown. Developers can debug and predict character behavior.</li>
-                                                <li><strong>Performance:</strong> The LOD system scales evaluation depth by relevance across three tiers (Full / Reduced / Minimal) and targets 200 concurrent agents at 60 fps.</li>
-                                                <li><strong>No-Code Configuration:</strong> The core product is designed for code-free setup. Characters, context, and connections can be configured via the Unity Inspector without requiring C# knowledge.</li>
-                                                <li><strong>Extensibility:</strong> For custom requirements, direct access to the decision logic is available. Custom evaluators, trait definitions, and algorithms can be integrated without modifying the core framework.</li>
-                                            </ul>
-                                        </div>
-                                    </div>
-
-                                    <p class="project-github-link"><a href="https://github.com/JuliGommz/CognitionAI" target="_blank" rel="noopener noreferrer"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg> GitHub</a></p>
-
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Gallery Placeholder (commented out until content available)
-                    <div class="project-gallery collapsible">
-                        <h4 class="gallery-title collapsible-header">Gallery <span class="toggle-icon">&#9660;</span></h4>
-                        <div class="collapsible-content">
-                            <p class="placeholder-note">Visual documentation coming soon. Project in active development.</p>
-                        </div>
-                    </div>
-                    -->
-                </article>
             </div>
 
-            <!-- Featured Project #2: Creative Production Range -->
-            <article class="featured-project">
+            <!-- More projects: short entries for work outside the four case studies -->
+            <article class="featured-project more-projects" id="more-projects">
                 <div class="project-header-simple">
-                    <h3 class="featured-project__title">Creative Production Portfolio | Training Projects SRH Fachschulen | 2024-2026</h3>
+                    <h3 class="featured-project__title">More Projects</h3>
                     <p class="project-intro">
-                        The following projects were created during the two-year program in
-                        Game & Multimedia Development at SRH Fachschulen. They show the range in
-                        technical implementation, visual design, and interdisciplinary teamwork,
-                        from 3D design through JavaScript games to animation.
+                        Two further prototypes from the two-year program and one personal project.
+                        Each entry links to its repository.
                     </p>
                 </div>
 
-                <div class="project-mini">
-                    <h4 class="project-mini__title"><span class="game-name">Journey</span> <span class="project-meta-inline">|Game Concept & Narrative Design | Unity 3D | Solo | 2025</span></h4>
-                    <img src="media/images/journey-thumbnail.webp" alt="Journey 3D game thumbnail" class="project-mini-thumb">
-                    <p><strong><em>First-person contemplative experience about rediscovering simple joys of life – a kobold explores five mindfulness stations and finds what truly matters.</em></strong></p>
-                    <p>Story-driven quest system in fantasy 3D world. Central message: "We already have it and often forget" – reminder of everyday beauty. Five contemplative stations: Nourishment (Apple), Refreshment (Lake), Rest (Meadow), Reflection (Statue), Transition (Portal). 5-10 minute meditative experience.</p>
-                    <p>Handcrafted fantasy aesthetic with emotional warmth. All 3D assets created in Blender – kobold character, environments, interactive objects. Focus on mindfulness, presence, and conscious awareness. Unity implementation with AI-assisted code development. Simple to access, emotionally profound.</p>
-
-                    <h5 class="mini-gallery-title">Gallery</h5>
-                    <div class="mini-gallery">
-                        <div class="gallery-item-mini" data-lightbox="journey-1">
-                            <img src="media/images/Journey-1.webp" alt="Journey - Main scene" loading="lazy">
-                        </div>
-                        <div class="gallery-item-mini" data-lightbox="journey-2">
-                            <img src="media/images/Journey-2.webp" alt="Journey - Environment design" loading="lazy">
-                        </div>
-                        <div class="gallery-item-mini" data-lightbox="journey-3">
-                            <img src="media/images/Journey-3.webp" alt="Journey - Gameplay scene" loading="lazy">
-                        </div>
-                        <div class="gallery-item-mini video-item" data-lightbox="journey-video">
-                            <div style="padding:58.45% 0 0 0;position:relative;">
-                                <iframe src="https://player.vimeo.com/video/1155971950?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479&amp;autoplay=1&amp;muted=1" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;top:0;left:0;width:100%;height:100%;" title="Journey"></iframe>
-                            </div>
-                        </div>
-                    </div>
+                <div class="more-project">
+                    <h4 class="more-project__title"><span class="game-name">Journey</span> <span class="project-meta-inline">| 3D Game Prototype | Unity | Solo | 2025</span></h4>
+                    <p class="more-project__text">First-person contemplative experience: a kobold explores five mindfulness stations. Narrative design and all 3D assets in Blender, with AI-assisted code.</p>
                     <p class="project-github-link"><a href="https://github.com/JuliGommz/Journey_v3_0" target="_blank" rel="noopener noreferrer"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg> GitHub</a></p>
                 </div>
 
-                <div class="project-mini">
-                    <h4 class="project-mini__title"><span class="game-name">Chest Quest</span> <span class="project-meta-inline">|Problem-Solving Strategy | Unity 2D | Solo | 2025</span></h4>
-                    <img src="media/images/chest-thumbnail.webp" alt="Chest Quest game thumbnail" class="project-mini-thumb">
-                    <p><strong><em>Dungeon spirals out of control with wild magic, items falling everywhere – hungry treasure chest seizes the opportunity, devours everything, and accidentally defuses the chaos.</em></strong></p>
-                    <p>First solo game project with clear challenge: develop Unity prototype without programming knowledge. The solution was a structured AI workflow – from ChatGPT through Claude to today mainly Claude Code.</p>
-                    <p>Developing systematic processes for prompt engineering, memory management, and continuous documentation. In consultation with instructors, transparent attribution standards were established. This approach remains the foundation for professional AI tool use in production and continues to evolve.</p>
-
-                    <h5 class="mini-gallery-title">Gallery</h5>
-                    <div class="mini-gallery">
-                        <div class="gallery-item-mini" data-lightbox="chest-2">
-                            <img src="media/images/Chest-2.webp" alt="Chest Quest - UI design" loading="lazy">
-                        </div>
-                        <div class="gallery-item-mini" data-lightbox="chest-3">
-                            <img src="media/images/Chest-3.webp" alt="Chest Quest - Level design" loading="lazy">
-                        </div>
-                        <div class="gallery-item-mini" data-lightbox="chest-4">
-                            <img src="media/images/Chest-4.webp" alt="Chest Quest - Character and environment" loading="lazy">
-                        </div>
-                        <div class="gallery-item-mini video-item" data-lightbox="chest-video">
-                            <div style="padding:56.25% 0 0 0;position:relative;">
-                                <iframe src="https://player.vimeo.com/video/1155972859?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479&amp;autoplay=1&amp;muted=1&amp;loop=1" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;top:0;left:0;width:100%;height:100%;" title="Chest"></iframe>
-                            </div>
-                        </div>
-                    </div>
+                <div class="more-project">
+                    <h4 class="more-project__title"><span class="game-name">Chest Quest</span> <span class="project-meta-inline">| 2D Game Prototype | Unity | Solo | 2025</span></h4>
+                    <p class="more-project__text">First solo game project: a hungry treasure chest devours the items that fall through a dungeon. Built with a structured, documented AI workflow.</p>
                     <p class="project-github-link"><a href="https://github.com/JuliGommz/Chest-Quest" target="_blank" rel="noopener noreferrer"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg> GitHub</a></p>
+                </div>
+
+                <div class="more-project">
+                    <h4 class="more-project__title"><span class="game-name">Cognitio</span> <span class="project-meta-inline">| Decision Framework | Unity | Personal Project | 2025</span></h4>
+                    <p class="more-project__text">Trait-based decision framework for personality-driven game characters. Early Unity prototype, work in progress.</p>
+                    <p class="project-github-link"><a href="https://github.com/JuliGommz/CognitionAI" target="_blank" rel="noopener noreferrer"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg> GitHub</a></p>
                 </div>
 
                 <div class="approach-card">
