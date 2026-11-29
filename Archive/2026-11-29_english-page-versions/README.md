@@ -1,0 +1,78 @@
+# Older versions of the English page
+
+Saved on Sunday, November 29, 2026.
+
+## Why this folder exists
+
+On that day the English page `index-en.html` was reduced to four case
+studies: Soggy Moggy, mind.set.play, Gourmet Invader, and Showroom Tango.
+The projects Journey, Chest Quest, and Cognitio were removed from the page.
+
+Nothing was deleted. This folder holds the complete earlier versions of the
+page, so that every text, gallery, and video link stays reachable.
+
+## What is in this folder
+
+Each version is one HTML file and the stylesheet it had at that time.
+
+| File | What it is | Projects in it |
+|---|---|---|
+| `1_live-version_2026-04-29.html` | The page as it was published on juliangomez.de on April 29, 2026. | All seven, in their original form. |
+| `2_seven-projects_2026-11-29.html` | The reworked page before the three projects were shortened. Journey, Chest Quest, and Cognitio have their full texts, galleries, and videos. | All seven: four case studies and three long cards. |
+| `3_short-list_2026-11-29.html` | The reworked page with the block "More Projects": one sentence and a GitHub link for each of the three projects. | All seven: four case studies and three short entries. |
+
+The files with the ending `.css` belong to the HTML file of the same name.
+
+## How to open a version
+
+Double-click the HTML file. It opens in the browser with its pictures and
+styles, as long as this folder stays inside the `portfolio` folder.
+
+With the local preview running, the address is:
+`http://127.0.0.1:8141/Archive/2026-11-29_english-page-versions/2_seven-projects_2026-11-29.html`
+
+## What differs from the original files
+
+Two lines in each HTML file were changed so that the file works from this
+folder. Everything else is identical to the version in git; this was checked
+when the files were saved.
+
+- A line `<base href="../../">` was added after `<head>`. It lets pictures
+  and scripts load from the site folder.
+- The stylesheet link points to the stylesheet saved in this folder.
+
+## Pictures and videos
+
+No picture file was removed from `media/images/`. All pictures that the three
+versions use are still there. The videos are hosted on Vimeo and are linked
+from the pages.
+
+## The same versions in git
+
+Each version is also marked with a tag in the git history:
+
+| Tag | Commit | Version |
+|---|---|---|
+| `archive/2026-04-29_live-version` | `243ed01` | File 1 |
+| `archive/2026-11-29_seven-projects` | `c62c750` | File 2 |
+| `archive/2026-11-29_short-list` | `6b23f14` | File 3 |
+
+To see the page of a version from git, without changing anything:
+
+```bash
+git show archive/2026-11-29_seven-projects:index-en.html
+```
+
+## Where the projects still appear
+
+- The German page `index.html` was not reworked on that day. It still shows
+  all seven projects.
+- The live site juliangomez.de was not changed on that day.
+
+## To bring a project back
+
+Copy its block from file 2 (long version) or file 3 (short version) into
+`index-en.html`. In file 2, Cognitio starts at the comment
+`<!-- Featured Project: Cognitio -->`. Journey and Chest Quest start at
+`<div class="project-mini">` inside the block
+`<!-- Featured Project #2: Creative Production Range -->`.
