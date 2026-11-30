@@ -175,6 +175,13 @@ button {
   margin: 0 auto var(--space-8);
   text-wrap: balance; /* lines of even length, no lone last words */
 }
+
+/* Each sentence of the introduction starts on its own line and balances
+   its own lines. */
+.hero__welcome span {
+  display: block;
+  text-wrap: balance;
+}
 .hero__cta {
   display: flex;
   flex-direction: column;
