@@ -515,6 +515,30 @@ button {
   margin-bottom: 0;
 }
 
+/* Case-study categories: keywords in the card header, under the notice.
+   Outlined, so they read as a different kind of information than the
+   filled notice. The gap above uses the same relative unit as the notice
+   (1.5rem): about 20px on desktop and 24px on phones. */
+.project-keywords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  list-style: none;
+  margin: var(--space-6) 0 0;
+  padding: 0;
+}
+
+.project-keywords li {
+  padding: 0.25rem 0.75rem;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--accent-primary);
+  border: 1px solid rgba(139, 111, 71, 0.35);
+  border-radius: var(--radius-full);
+}
+
 /* A part that follows a gallery keeps its distance from the pictures */
 .mini-gallery + .project-section {
   margin-top: var(--space-6);
