@@ -581,16 +581,14 @@ button {
   margin: 0 0 var(--space-4);
 }
 
-.project-keywords--main li,
-.project-keywords li.project-keywords__main {
+/* Filled look for the main categories above the card only. Inside the
+   card every tag keeps the light, outlined look. */
+.project-keywords--main li {
+  font-size: 1rem;
   font-weight: 600;
   color: var(--text-inverse);
   background-color: var(--accent-primary);
   border-color: var(--accent-primary);
-}
-
-.project-keywords--main li {
-  font-size: 1rem;
 }
 
 /* A part that follows a gallery keeps its distance from the pictures */
