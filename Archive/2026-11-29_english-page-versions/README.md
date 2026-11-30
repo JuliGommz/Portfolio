@@ -21,6 +21,7 @@ Each version is one HTML file and the stylesheet it had at that time.
 | `2_seven-projects_2026-11-29.html` | The reworked page before the three projects were shortened. Journey, Chest Quest, and Cognitio have their full texts, galleries, and videos. | All seven: four case studies and three long cards. |
 | `3_short-list_2026-11-29.html` | The reworked page with the block "More Projects": one sentence and a GitHub link for each of the three projects. | All seven: four case studies and three short entries. |
 | `4_four-case-studies_2026-11-30.html` | The reworked page of November 30, 2026, with the four case studies and the full sections About Me, Competencies, and Background, before these three were shortened. | Four case studies. |
+| `5_about-me-at-top_2026-11-30.html` | The page of November 30, 2026, with About Me at the top, before it was rewritten and moved to the bottom. About Me holds the lines Foundation, Education, and Experience and the sentence about the CV. The four cards carry their categories. | Four case studies. |
 
 The files with the ending `.css` belong to the HTML file of the same name.
 
@@ -63,6 +64,7 @@ Each version is also marked with a tag in the git history:
 | `archive/2026-11-29_seven-projects` | `c62c750` | File 2 |
 | `archive/2026-11-29_short-list` | `6b23f14` | File 3 |
 | `archive/2026-11-30_four-case-studies-full-sections` | `f738de7` | File 4 |
+| `archive/2026-11-30_about-me-at-top` | `f583c56` | File 5 |
 
 To see the page of a version from git, without changing anything:
 
