@@ -539,16 +539,18 @@ button {
 .project-keywords {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2);
+  gap: 0.35rem; /* 0.5rem x 0.7 */
   list-style: none;
   margin: var(--space-6) 0 0;
   padding: 0;
 }
 
+/* Tags inside the card: 30% smaller than their first size
+   (text 0.875rem x 0.7, inner spacing 0.25rem and 0.75rem x 0.7). */
 .project-keywords li {
-  padding: 0.25rem 0.75rem;
+  padding: 0.175rem 0.525rem;
   font-family: var(--font-sans);
-  font-size: 0.875rem;
+  font-size: 0.6125rem;
   font-weight: 500;
   line-height: 1.4;
   color: var(--accent-primary);
@@ -579,11 +581,13 @@ button {
 
 .project-keywords--main {
   margin: 0 0 var(--space-4);
+  gap: var(--space-2);
 }
 
 /* Filled look for the main categories above the card only. Inside the
    card every tag keeps the light, outlined look. */
 .project-keywords--main li {
+  padding: 0.25rem 0.75rem;
   font-size: 1rem;
   font-weight: 600;
   color: var(--text-inverse);
