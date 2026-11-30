@@ -1190,6 +1190,69 @@ button {
   margin-bottom: var(--space-3);
 }
 
+/* Case-study cards (English page): the Gallery bar looks and works like
+   the bars of the other parts, at every screen width. Older rules gave it
+   its own font, a tinted background, more width, and a larger gap, and
+   kept the gallery open between 768px and 1023px. !important stands only
+   where those older rules use it. */
+.project-block .project-gallery {
+  margin-top: 0;
+}
+
+.project-block .project-gallery.collapsible .gallery-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) 0;
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  cursor: pointer;
+  background-color: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  transition: color var(--transition-base);
+}
+
+.project-block .project-gallery.collapsible .gallery-title:hover {
+  padding-inline-start: 0;
+  background-color: transparent;
+}
+
+.project-block .project-gallery.collapsible .gallery-title:active {
+  transform: none;
+}
+
+.project-block .project-gallery.collapsible.active .gallery-title {
+  margin-bottom: var(--space-3);
+  background-color: transparent;
+}
+
+.project-block .project-gallery.collapsible .toggle-icon {
+  display: inline-flex;
+  width: 1.75rem;
+  height: 1.75rem;
+  font-size: 1rem;
+}
+
+.project-block .project-gallery.collapsible .collapsible-content {
+  max-height: 0 !important;
+  margin-top: 0;
+  overflow: hidden !important;
+  transition: max-height 0.4s ease-out;
+}
+
+.project-block .project-gallery.collapsible.active .collapsible-content {
+  max-height: 3000px !important;
+}
+
+/* Small phones: same text size as the other bars (.project-section h4) */
+@media (max-width: 480px) {
+  .project-block .project-gallery.collapsible .gallery-title {
+    font-size: 1rem;
+  }
+}
+
 /* PROJECT MINI CARDS */
 .project-mini {
   margin-bottom: var(--space-8);
