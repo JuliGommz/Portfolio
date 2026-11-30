@@ -565,6 +565,17 @@ button {
   border-radius: var(--radius-full);
 }
 
+/* Wide screens use a smaller base size (13px), which would shrink the
+   tags to 8px. They keep the size of the narrow view there: about 10px
+   (0.75rem x 13px). This rule stands before the one for the main
+   categories, so the filled keyword above the card keeps its own size. */
+@media (min-width: 769px) {
+  .project-keywords li {
+    padding: 0.215rem 0.65rem;
+    font-size: 0.75rem;
+  }
+}
+
 /* A card with its main categories above it. The main categories stand
    outside the card, for orientation while the dropdowns are closed. They
    are filled, like the main button; the further categories in the card are
