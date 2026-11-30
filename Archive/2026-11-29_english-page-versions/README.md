@@ -20,6 +20,7 @@ Each version is one HTML file and the stylesheet it had at that time.
 | `1_live-version_2026-04-29.html` | The page as it was published on juliangomez.de on April 29, 2026. | All seven, in their original form. |
 | `2_seven-projects_2026-11-29.html` | The reworked page before the three projects were shortened. Journey, Chest Quest, and Cognitio have their full texts, galleries, and videos. | All seven: four case studies and three long cards. |
 | `3_short-list_2026-11-29.html` | The reworked page with the block "More Projects": one sentence and a GitHub link for each of the three projects. | All seven: four case studies and three short entries. |
+| `4_four-case-studies_2026-11-30.html` | The reworked page of November 30, 2026, with the four case studies and the full sections About Me, Competencies, and Background, before these three were shortened. | Four case studies. |
 
 The files with the ending `.css` belong to the HTML file of the same name.
 
@@ -61,6 +62,7 @@ Each version is also marked with a tag in the git history:
 | `archive/2026-04-29_live-version` | `243ed01` | File 1 |
 | `archive/2026-11-29_seven-projects` | `c62c750` | File 2 |
 | `archive/2026-11-29_short-list` | `6b23f14` | File 3 |
+| `archive/2026-11-30_four-case-studies-full-sections` | `f738de7` | File 4 |
 
 To see the page of a version from git, without changing anything:
 
