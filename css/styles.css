@@ -158,6 +158,23 @@ button {
   margin-left: auto;
   margin-right: auto;
 }
+
+/* Hero with a welcome sentence under the tagline (English page).
+   The gap between the two lines is a relative unit (1.5rem): about 20px
+   on desktop and 24px on phones. A hero without the sentence keeps the
+   tagline's own distance to the buttons. */
+.hero__tagline--lead {
+  margin-bottom: var(--space-6);
+}
+
+.hero__welcome {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  line-height: 1.75;
+  max-width: 700px;
+  margin: 0 auto var(--space-8);
+  text-wrap: balance; /* lines of even length, no lone last words */
+}
 .hero__cta {
   display: flex;
   flex-direction: column;
@@ -256,12 +273,6 @@ button {
 
 .about-content p:last-child {
   margin-bottom: 0;
-}
-
-/* The same text block as orientation before the project cards:
-   it keeps the look of About Me and adds the distance to the first card. */
-.about-content--intro {
-  margin-bottom: var(--space-8);
 }
 
 /* Competency Grid */
