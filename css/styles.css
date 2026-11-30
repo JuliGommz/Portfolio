@@ -1169,6 +1169,27 @@ button {
   max-height: 6000px;
 }
 
+/* Case-study cards (English page): the closed parts form one list.
+   No gap between the bars and none under the card header, so the bars
+   read as a table of contents. An open part keeps the distance between
+   its bar and its text. All rules start at .project-block, which only
+   the reworked cards have. */
+.project-block .featured-project__header {
+  margin-bottom: 0;
+}
+
+.project-block .project-section.collapsible {
+  margin-bottom: 0;
+}
+
+.project-block .project-section.collapsible > .collapsible-header {
+  margin-bottom: 0;
+}
+
+.project-block .project-section.collapsible.active > .collapsible-header {
+  margin-bottom: var(--space-3);
+}
+
 /* PROJECT MINI CARDS */
 .project-mini {
   margin-bottom: var(--space-8);
