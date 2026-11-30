@@ -556,6 +556,22 @@ button {
   border-radius: var(--radius-full);
 }
 
+/* Main categories: what a case study mainly shows. They stand above the
+   title and are filled, like the main button. The further categories keep
+   their place under the notice and stay outlined, like the second button.
+   The gap to the title is a relative unit (1.5rem): about 20px on desktop
+   and 24px on phones. */
+.project-keywords--main {
+  margin: 0 0 var(--space-6);
+}
+
+.project-keywords--main li {
+  font-weight: 600;
+  color: var(--text-inverse);
+  background-color: var(--accent-primary);
+  border-color: var(--accent-primary);
+}
+
 /* A part that follows a gallery keeps its distance from the pictures */
 .mini-gallery + .project-section {
   margin-top: var(--space-6);
