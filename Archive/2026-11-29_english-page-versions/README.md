@@ -22,6 +22,7 @@ Each version is one HTML file and the stylesheet it had at that time.
 | `3_short-list_2026-11-29.html` | The reworked page with the block "More Projects": one sentence and a GitHub link for each of the three projects. | All seven: four case studies and three short entries. |
 | `4_four-case-studies_2026-11-30.html` | The reworked page of November 30, 2026, with the four case studies and the full sections About Me, Competencies, and Background, before these three were shortened. | Four case studies. |
 | `5_about-me-at-top_2026-11-30.html` | The page of November 30, 2026, with About Me at the top, before it was rewritten and moved to the bottom. About Me holds the lines Foundation, Education, and Experience and the sentence about the CV. The four cards carry their categories. | Four case studies. |
+| `6_stacked-cards_2026-12-01.html` | The page of December 1, 2026, in the layout with stacked cards and dropdowns, before the grid design with a light and a dark mode replaced it. The wording is content v1.5. The first screen holds the buttons "View Projects" and "Get in Touch"; the mail button of the contact section reads "Send Message". | Four case studies. |
 
 The files with the ending `.css` belong to the HTML file of the same name.
 
@@ -35,13 +36,19 @@ With the local preview running, the address is:
 
 ## What differs from the original files
 
-Two lines in each HTML file were changed so that the file works from this
+Three lines in each HTML file were changed so that the file works from this
 folder. Everything else is identical to the version in git; this was checked
 when the files were saved.
 
 - A line `<base href="../../">` was added after `<head>`. It lets pictures
   and scripts load from the site folder.
 - The stylesheet link points to the stylesheet saved in this folder.
+- The script link points to `main-old-layout.js` in this folder (changed on
+  Tuesday, December 1, 2026). It is the script of the old layout, the file
+  `js/main.js` as it stood at commit `7044d24`; it did not change between
+  version 1 and version 6. From that day on the `js/main.js` of the site
+  belongs to the grid design and no longer opens the dropdowns of these
+  versions.
 
 File 3 has one more difference. Its two card pictures were renamed in
 `media/images/` later the same day, to follow the naming rule of that
@@ -65,6 +72,7 @@ Each version is also marked with a tag in the git history:
 | `archive/2026-11-29_short-list` | `6b23f14` | File 3 |
 | `archive/2026-11-30_four-case-studies-full-sections` | `f738de7` | File 4 |
 | `archive/2026-11-30_about-me-at-top` | `f583c56` | File 5 |
+| `archive/2026-12-01_stacked-cards` | `7044d24` | File 6 |
 
 To see the page of a version from git, without changing anything:
 
