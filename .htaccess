@@ -1,0 +1,15 @@
+# Settings for the Apache web server of juliangomez.de.
+#
+# Pages (HTML): a browser may keep a copy, but it must ask the server on
+# every visit whether the page has changed. Without this rule a browser
+# decides on its own how long it shows its stored copy. That can be
+# weeks, so visitors see an old version after an update.
+#
+# The stylesheet and the script carry a version in their address
+# (?v=...), so a changed file loads as soon as a page names it.
+
+<IfModule mod_headers.c>
+    <FilesMatch "\.html$">
+        Header set Cache-Control "no-cache"
+    </FilesMatch>
+</IfModule>
