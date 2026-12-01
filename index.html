@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- SEO Meta Tags -->
-    <meta name="description" content="Julian Gomez - Learning Experience Designer & Creative Producer. Spielerische Lernsysteme, die komplexe Inhalte durch Erleben vermitteln.">
+    <meta name="description" content="Julian Gomez - Creative Producer. Lernsysteme, die komplexe Inhalte in praktische Erfahrung verwandeln, von Trainingsspielen für Unternehmen bis zu Produktprototypen.">
     <meta name="author" content="Julian Gomez">
-    <meta name="keywords" content="Learning Experience Design, Game Design, Creative Production, Corporate Training, Julian Gomez">
+    <meta name="keywords" content="Creative Producer, Instructional Design, Systemisches Denken, Laterales Denken, Game-Based Learning, Spielbasiertes Design, Creative Prototyping, Produktionskoordination, Julian Gomez">
 
     <!-- Security Headers -->
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
@@ -16,11 +16,11 @@
 
     <!-- Open Graph / Social Media Meta Tags -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Julian Gomez - Learning Experience Designer">
-    <meta property="og:description" content="Spielerische Lernsysteme, die komplexe Inhalte durch Erleben vermitteln.">
+    <meta property="og:title" content="Julian Gomez - Creative Producer">
+    <meta property="og:description" content="Lernsysteme, die komplexe Inhalte in praktische Erfahrung verwandeln, von Trainingsspielen für Unternehmen bis zu Produktprototypen.">
     <meta property="og:locale" content="de_DE">
 
-    <title>Julian Gomez - Learning Experience Designer & Creative Producer</title>
+    <title>Julian Gomez - Creative Producer</title>
 
     <!-- Preconnect for Performance -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -29,606 +29,587 @@
     <!-- Google Fonts with display=swap for better performance -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
+    <!-- Light and dark mode. The page follows the device setting; a mode
+         chosen by hand with the round button in the header wins and is
+         remembered on the device. This runs before the page is drawn, so
+         the mode does not flip. It also marks the page as scripted: only
+         then does the stylesheet close the case studies. -->
+    <script>
+        (function () {
+            document.documentElement.className = 'js';
+            try {
+                var asked = new URLSearchParams(window.location.search).get('theme');
+                var saved = asked || window.localStorage.getItem('theme');
+                if (saved === 'dark' || saved === 'light') {
+                    document.documentElement.setAttribute('data-theme', saved);
+                }
+            } catch (error) {
+                /* Without storage the page follows the device setting */
+            }
+        })();
+    </script>
+
     <!-- Stylesheet -->
-    <link rel="stylesheet" href="css/styles-old-layout.css?v=20261129">
+    <link rel="stylesheet" href="css/styles.css?v=20261201">
 </head>
 
 <body>
-
-    <!-- HEADER NAVIGATION -->
-    <header class="header">
-        <div class="container">
-            <nav class="nav">
-                <div class="nav__brand">
-                    <a href="#hero">Julian Gomez</a>
-                </div>
-                <button class="nav__toggle" aria-label="Toggle navigation">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
-                <ul class="nav__menu">
-                    <li><a href="#about">Was ich mache</a></li>
-                    <li><a href="#competencies">Kompetenzen</a></li>
+    <!-- HEADER -->
+    <header class="top">
+        <div class="wrap top__in">
+            <a class="brand" href="#top">Julian Gomez</a>
+            <nav aria-label="Hauptmenü">
+                <ul class="menu" id="menu">
                     <li><a href="#featured-work">Projekte</a></li>
-                    <li><a href="#background">Hintergrund</a></li>
+                    <li><a href="#about">Über mich</a></li>
                     <li><a href="#contact">Kontakt</a></li>
-                    <li class="nav__lang">
-                        <a href="index-en.html" class="lang-toggle" data-lang="de" aria-label="Switch to English">EN</a>
-                    </li>
+                    <li><a href="index-en.html" lang="en" hreflang="en" aria-label="Switch to the English version">EN</a></li>
                 </ul>
             </nav>
+            <button class="icon-button mode-button" id="mode-button" type="button" aria-label="Zwischen hellem und dunklem Modus wechseln"><span></span></button>
+            <button class="icon-button menu-button" id="menu-button" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menü öffnen oder schließen"><span></span></button>
         </div>
     </header>
+    <main id="top">
 
-    <!-- SECTION 1: HERO -->
-    <section id="hero" class="section section--hero">
-        <div class="container">
-            <div class="hero">
-                <h1 class="hero__title">Julian Gomez</h1>
-                <h2 class="hero__subtitle">Learning Experience Designer & Creative Producer</h2>
-                <p class="hero__tagline">
-                    Ich entwickle Lernsysteme, die komplexe Inhalte durch Erleben vermitteln –
-                    von Corporate Games über Produkt-Prototypen bis zu narrativen Experiences.
-                </p>
-                <div class="hero__cta">
-                    <a href="#contact" class="btn btn--primary">Kontakt aufnehmen</a>
+        <!-- FIRST SCREEN: name, role, and the action group on the left, the statement on the right -->
+        <section class="wrap mast">
+            <div class="mast__id">
+                <h1>Julian Gomez</h1>
+                <p class="label">Creative Producer</p>
+                <div class="mast__cta actions">
+                    <a class="btn btn--small" href="#contact">Kontakt aufnehmen</a>
+                    <a class="social" href="https://linkedin.com/in/julian-gomez-hd" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg></a>
+                    <a class="social" href="https://github.com/JuliGommz" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"></path></svg></a>
                 </div>
             </div>
-        </div>
-    </section>
-
-    <!-- SECTION 2: WAS ICH MACHE -->
-    <section id="about" class="section">
-        <div class="container">
-            <div class="section__header">
-                <h2 class="section__title">Was ich mache</h2>
-            </div>
-
-            <div class="about-content">
-                <p>
-                    Ich gestalte Lernerfahrungen, die Haltung schärfen und zu selbstgesteuertem, zielorientiertem Handeln befähigen.
-                    <strong>Basis:</strong> Educational Psychology und systemischer Ansatz.
-                    <strong>Werkzeuge:</strong> Game Design, Creative-Prototyping, Narrative Storytelling.
-                    <strong>Output:</strong> Erfahrbare Systeme, die operative Arbeit unterstützen und
-                    Transformation ermöglichen.
-                </p>
-
-                <p>
-                    Fokus auf Learning Experience Design für Organisationen – von Corporate
-                    Training Games bis zu innovativen Lernformaten. Verbindung von pädagogischer
-                    Expertise mit kreativer Produktion: Konzeption, Prototyping, Team-Koordination
-                    bis zum fertigen Produkt.
-                </p>
-
-                <p>
-                    <strong>Was mich auszeichnet:</strong> Kreative Lösungen finden, wo konventionelle
-                    Ansätze scheitern. Durch Perspektivenwechsel und interdisziplinäres Denken
-                    entstehen Systeme, die funktionieren – auch unter Druck und mit begrenzten Ressourcen.
+            <div class="mast__say">
+                <p class="mast__tagline">Lernsysteme, die komplexe Inhalte in praktische Erfahrung verwandeln, von Trainingsspielen für Unternehmen bis zu Produktprototypen.</p>
+                <p class="mast__intro">
+                    <span>Ich bringe Expertise in <span class="field-word f-learning">Lernen</span>, <span class="field-word f-design">Design</span>, <span class="field-word f-production">Produktion</span> mit.</span>
+                    <span>Die folgende Projektauswahl spiegelt das wider.</span>
                 </p>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- SECTION 3: KOMPETENZBEREICHE -->
-    <section id="competencies" class="section section--tinted">
-        <div class="container">
-            <div class="section__header">
-                <h2 class="section__title">Kompetenzbereiche</h2>
+        <!-- PROJECTS: four cards; a card opens its case study in a panel below its row -->
+        <section class="wrap" id="featured-work">
+            <div class="sec-head">
+                <h2>Ausgewählte Projekte</h2>
             </div>
+            <div class="projects" id="projects">
 
-            <div class="competency-grid">
-                <div class="competency-pillar">
-                    <h3>Creative Production & Design</h3>
-                    <ul>
-                        <li>Game Design & Mechanics (Konzept, Narrative, Prototyping)</li>
-                        <li>3D Asset Production (Blender, Character/Environment Design)</li>
-                        <li>Narrative Design & Storytelling</li>
-                        <li>Visual Prototyping & Konzeption</li>
-                        <li>AI-gestützte Code-Umsetzung (Unity, JavaScript)</li>
-                    </ul>
-                </div>
-
-                <div class="competency-pillar">
-                    <h3>Learning Systems & Psychology</h3>
-                    <ul>
-                        <li>Learning Experience Design (Corporate Training, Erwachsenenbildung)</li>
-                        <li>Organisationsentwicklung (Moderne Arbeitsansätze, Culture Change)</li>
-                        <li>Systemischer Ansatz (Systemischer Coach, Business Trainer)</li>
-                        <li>Erwachsenenbildung & Facilitation</li>
-                    </ul>
-                </div>
-
-                <div class="competency-pillar">
-                    <h3>Project Leadership & Coordination</h3>
-                    <ul>
-                        <li>Agile Project Management (Cross-functional Teams)</li>
-                        <li>Problemlösungsstrategien (inkl. Crisis Management)</li>
-                        <li>Stakeholder Alignment (Multi-disciplinary Coordination)</li>
-                        <li>Creative Problem-Solving (Lösungen wo andere aufgeben)</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- SECTION 4: FEATURED WORK -->
-    <section id="featured-work" class="section">
-        <div class="container">
-            <div class="section__header">
-                <h2 class="section__title">Ausgewählte Projekte</h2>
-            </div>
-
-            <div class="featured-projects-grid">
-                <!-- Featured Project: Soggy Moggy (full-width banner) -->
-                <article class="featured-project featured-project--banner" id="soggy-moggy">
-                    <div class="featured-project__header">
-                        <div class="featured-project__image">
-                            <img src="media/images/soggymoggy-thumbnail.png" alt="Soggy Moggy Pixel-Art-Screenshot mit der Katzenfigur im Sprung" class="featured-thumbnail">
-                        </div>
-                        <div class="featured-project__heading">
-                            <h3 class="featured-project__title"><span class="game-name">Soggy Moggy</span> <span class="project-meta-inline">| Browser Game | JavaScript/Canvas | 2026</span></h3>
-                            <p class="featured-project__subtitle">Vertikaler Plattformer mit handgezeichneter Pixel Art und drei Level</p>
-                        </div>
+                <!-- Card: mind.set.play -->
+                <article class="card f-learning" id="mind-set-play">
+                    <div class="pic">
+                        <img src="media/images/mindsetplay-thumbnail-wide.webp" alt="mind.set.play in einer Session: das Spielbrett mit Spielfiguren, Rollenkarten und den Händen der Spieler:innen">
                     </div>
-                    <div class="featured-project__content">
-                        <div class="wip-banner wip-banner--academic">
-                            <span class="wip-banner__icon">i</span>
-                            <span class="wip-banner__text">Akademisches Abschlussprojekt. Keine kommerzielle Nutzung.</span>
-                        </div>
-                        <div class="featured-project__text">
-                            <p class="featured-project__description">
-                                Eine Katze springt Plattform für Plattform nach oben, weg von einer
-                                steigenden Bedrohung. Drei Level, drei Gefahren: Smog in der Stadt,
-                                Elektrizität im Aufzugsschacht, Flut am Leuchtturm. Jeder Sprung ist
-                                eine bewusste Entscheidung. Kein automatisches Abprallen, kein Autopilot.
-                                Wespen sind Gegner, ein Ballon pro Level gibt ein Extraleben. Spielzeit
-                                pro Run etwa 5 bis 10 Minuten.
-                            </p>
-
-                            <div class="project-section collapsible details-section">
-                                <h4 class="collapsible-header details-header">Mehr Infos <span class="toggle-icon">&#9660;</span></h4>
-                                <div class="collapsible-content">
-
-                                    <div class="project-section collapsible">
-                                        <h4 class="collapsible-header">Konzept: <span class="toggle-icon">&#9660;</span></h4>
-                                        <div class="collapsible-content">
-                                            <ul class="project-goals">
-                                                <li><strong>Bewusste Bewegung statt automatisches Abprallen:</strong> Jeder Sprung ist eine Entscheidung. Kein Pinball-Effekt wie in Doodle Jump.</li>
-                                                <li><strong>Drei Level, drei Bedrohungen:</strong> Stadt mit Smog, Aufzugsschacht mit Stromschlag, Leuchtturm mit Flut. Jedes Level hat sein eigenes Hochrisiko-Element.</li>
-                                                <li><strong>Pixel Art von Hand:</strong> Backgrounds, Charaktere und Animationen in Pixelorama erstellt, Spritesheets in Photoshop assembliert.</li>
-                                            </ul>
-                                        </div>
-                                    </div>
-
-                                    <div class="project-section collapsible">
-                                        <h4 class="collapsible-header">Mechaniken &amp; Steuerung: <span class="toggle-icon">&#9660;</span></h4>
-                                        <div class="collapsible-content">
-                                            <ul class="project-goals">
-                                                <li><strong>Manueller Sprung:</strong> Leertaste oder Linksklick. Kein Autopilot.</li>
-                                                <li><strong>Wespen als Gegner:</strong> Stomp tötet, Berührung kostet ein Leben.</li>
-                                                <li><strong>Ein Ballon pro Level:</strong> Sammelitem für ein Extraleben.</li>
-                                                <li><strong>Tastatur und Maus parallel unterstützt:</strong> A/D oder Pfeile zum Bewegen, Z oder Rechtsklick für Aktion, Esc für Pause.</li>
-                                            </ul>
-                                        </div>
-                                    </div>
-
-                                    <div class="project-section collapsible">
-                                        <h4 class="collapsible-header">Tech Stack &amp; Highlights: <span class="toggle-icon">&#9660;</span></h4>
-                                        <div class="collapsible-content">
-                                            <ul class="project-goals">
-                                                <li><strong>Vanilla JavaScript ES2022+:</strong> Kein Build-Step, keine externen Bundler.</li>
-                                                <li><strong>HTML Canvas 2D:</strong> 480x640 Pixel im Portrait-Format.</li>
-                                                <li><strong>React via UMD-Bundles:</strong> Overlay-Screens (Start, Pause, Game Over) ohne JSX, weil Babel-Standalone XHR auf file:// blockiert.</li>
-                                                <li><strong>15 flache JS-Module:</strong> Klar getrennte Verantwortlichkeiten.</li>
-                                            </ul>
-                                        </div>
-                                    </div>
-
-                                    <p class="project-github-link"><a href="https://github.com/JuliGommz/soggy-moggy" target="_blank" rel="noopener noreferrer"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg> GitHub</a></p>
-
-                                </div>
-                            </div>
-                        </div>
+                    <div class="card__body">
+                        <span class="pill">Lernen</span>
+                        <h3>
+                            <button class="card__open" type="button" aria-expanded="false" aria-controls="panel-mind-set-play">mind.set.play</button>
+                        </h3>
+                        <ul class="facts">
+                            <li>Corporate Tabletop Game</li>
+                            <li>2019</li>
+                        </ul>
+                        <p class="sub">Corporate Culture Transformation Game</p>
+                        <p class="notice">Nur in deutscher Sprache.</p>
+                        <ul class="tags" aria-label="Kategorien">
+                            <li>Game-Based Learning</li>
+                            <li>Instructional Design</li>
+                            <li>Organisationsentwicklung</li>
+                            <li>Co-Creation</li>
+                        </ul>
                     </div>
-
-                    <div class="project-cta-group">
-                        <a href="https://juligommz.github.io/soggy-moggy/" target="_blank" rel="noopener noreferrer" class="btn btn--primary">
-                            Jetzt spielen
-                        </a>
-                    </div>
+                    <span class="card__mark"></span>
                 </article>
 
-                <!-- Featured Project #1: mind.set.play -->
-                <article class="featured-project">
-                    <div class="featured-project__header">
-                        <div class="featured-project__image">
-                            <img src="media/images/mindsetplay-thumbnail.webp" alt="mind.set.play board game overview" class="featured-thumbnail">
-                        </div>
-                        <div class="featured-project__heading">
-                            <h3 class="featured-project__title"><span class="game-name">mind.set.play</span> <span class="project-meta-inline">| Corporate Game | 2019</span></h3>
-                            <p class="featured-project__subtitle">Corporate Culture Transformation Game</p>
-                        </div>
+                <!-- Card: Soggy Moggy -->
+                <article class="card f-design" id="soggy-moggy">
+                    <div class="pic">
+                        <img src="media/images/soggymoggy-thumbnail-wide.webp" alt="Soggy Moggy Startbildschirm mit dem Spieltitel, der Katzenfigur und dem Start-Button">
                     </div>
-                    <div class="featured-project__content">
-                        <div class="featured-project__text">
-                            <p class="featured-project__description">
-                                Planspiel für Organisationsentwicklung: Teilnehmer:innen bearbeiten als
-                                fiktive Mitarbeitende Kundenaufträge und erleben unerwartete Ereignisse,
-                                Konflikte und Erfolge, ganz wie im echten Arbeitsalltag. 90 Minuten Spielrunde
-                                mit Gruppencoaching, 4-6 Stunden Gesamtworkshop für 6-18 Personen.
-                            </p>
-
-                            <div class="project-section collapsible details-section">
-                                <h4 class="collapsible-header details-header">Mehr Infos <span class="toggle-icon">&#9660;</span></h4>
-                                <div class="collapsible-content">
-
-                                    <div class="project-section collapsible">
-                                        <h4 class="collapsible-header">Das Problem: <span class="toggle-icon">▼</span></h4>
-                                        <div class="collapsible-content">
-                                            <p>
-                                                Ein vorheriger Versuch, den Beratungsansatz von VORSPRUNGatwork
-                                                durch ein Simulationsspiel erfahrbar zu machen, scheiterte trotz
-                                                5-stelliger Investition. Das Team war skeptisch gegenüber Game-based
-                                                Learning. Ich bekam das Projekt ohne diese Vorgeschichte zu kennen.
-                                            </p>
-                                        </div>
-                                    </div>
-
-                                    <div class="project-section collapsible">
-                                        <h4 class="collapsible-header">Meine Lösung: <span class="toggle-icon">▼</span></h4>
-                                        <div class="collapsible-content">
-                                            <p>
-                                                Iterative Entwicklung mit kontinuierlichem Stakeholder-Feedback.
-                                                Role-Switching Mechaniken kombiniert mit VUCA-Event-Simulation.
-                                                Spieler:innen erleben direkt, wie persönliche Haltung und
-                                                Teamdynamik unter Druck wirken.
-                                            </p>
-                                        </div>
-                                    </div>
-
-                                    <div class="project-section collapsible">
-                                        <h4 class="collapsible-header">Ergebnis: <span class="toggle-icon">▼</span></h4>
-                                        <div class="collapsible-content">
-                                            <p>
-                                                Erfolgreich in Corporate Training Sessions eingesetzt. Vom skeptischen
-                                                Team zum funktionierenden Produkt. Kreative Perspektivenwechsel
-                                                lösen Probleme, wo konventionelle Ansätze scheitern.
-                                            </p>
-                                        </div>
-                                    </div>
-
-                    <!-- Gallery -->
-                    <div class="project-gallery collapsible">
-                        <h4 class="gallery-title collapsible-header">Galerie <span class="toggle-icon">▼</span></h4>
-                        <div class="gallery-grid collapsible-content">
-                            <div class="gallery-item" data-lightbox="mindsetplay-1">
-                                <img src="media/images/mindsetplay-1.webp" alt="mind.set.play board game overview with role cards and VUCA mechanics" loading="lazy">
-                                <p class="gallery-caption">Board game overview with role cards and VUCA mechanics</p>
-                            </div>
-                            <div class="gallery-item" data-lightbox="mindsetplay-2">
-                                <img src="media/images/mindsetplay-2.webp" alt="mind.set.play gameplay session with corporate team participants" loading="lazy">
-                                <p class="gallery-caption">Gameplay session with corporate team participants</p>
-                            </div>
-                            <div class="gallery-item" data-lightbox="mindsetplay-3">
-                                <img src="media/images/mindsetplay-3.webp" alt="mind.set.play game materials and facilitator guide closeup" loading="lazy">
-                                <p class="gallery-caption">Game materials and facilitator guide closeup</p>
-                            </div>
-                            <div class="gallery-item" data-lightbox="mindsetplay-4">
-                                <img src="media/images/mindsetplay-4.webp" alt="mind.set.play workshop debrief discussion in corporate setting" loading="lazy">
-                                <p class="gallery-caption">Workshop debrief discussion in corporate setting</p>
-                            </div>
-                        </div>
+                    <div class="card__body">
+                        <span class="pill">Design</span>
+                        <h3>
+                            <button class="card__open" type="button" aria-expanded="false" aria-controls="panel-soggy-moggy">Soggy Moggy</button>
+                        </h3>
+                        <ul class="facts">
+                            <li>Browser Game</li>
+                            <li>JavaScript/Canvas</li>
+                            <li>2026</li>
+                        </ul>
+                        <p class="sub">Vertikaler Plattformer mit handgezeichneter Pixel Art und drei Level</p>
+                        <p class="notice">Akademisches Abschlussprojekt. Keine kommerzielle Nutzung.</p>
+                        <ul class="tags" aria-label="Kategorien">
+                            <li>Creative Prototyping</li>
+                            <li>Game Design</li>
+                            <li>Visual Design</li>
+                            <li>KI-gestützte Webentwicklung</li>
+                        </ul>
                     </div>
+                    <span class="card__mark"></span>
+                </article>
 
-                    <!-- Testimonial -->
-                    <div class="testimonial-wrapper">
-                        <h4 class="testimonial-header">Testimonial</h4>
-                        <blockquote class="testimonial">
-                            <p>"Von Anfang an hat Julian die Firmensicht eingenommen und <span class="highlight-project">mind.set.play</span> mit unkonventioneller Dramaturgie umgesetzt. Das Spiel spiegelt Alltagsverhalten realistisch wider und treibt Veränderungen voran. Mitspieler loben es durchweg. Julians Beharrlichkeit hat es trotz Widrigkeiten zum Erfolg gebracht. Unternehmen berichten begeistert von Resonanz, weil es Hierarchien und Silodenken in Stunden durchbricht."</p>
-                            <cite>— Bert Kruska, Business Coach, <span class="company-name">VORSPRUNGatwork</span></cite>
+                <!-- Card: Gourmet Invader -->
+                <article class="card f-production" id="gourmet-invader">
+                    <div class="pic">
+                        <img src="media/images/gourmet-thumbnail.webp" alt="Gourmet Invader Vorschaubild">
+                    </div>
+                    <div class="card__body">
+                        <span class="pill">Produktion</span>
+                        <h3>
+                            <button class="card__open" type="button" aria-expanded="false" aria-controls="panel-gourmet-invader">Gourmet Invader</button>
+                        </h3>
+                        <ul class="facts">
+                            <li>Browser-Game-Prototyp</li>
+                            <li>JavaScript</li>
+                            <li>Team</li>
+                            <li>2025</li>
+                        </ul>
+                        <p class="sub">Labyrinth- und Rätselspiel über einen außerirdischen Feinschmecker, der auf der Erde gestrandet ist</p>
+                        <p class="notice">Akademisches Teamprojekt.</p>
+                        <ul class="tags" aria-label="Kategorien">
+                            <li>Produktionskoordination</li>
+                            <li>Kollaborative Workflows</li>
+                            <li>Team-Lead</li>
+                            <li>Agile Praktiken</li>
+                        </ul>
+                    </div>
+                    <span class="card__mark"></span>
+                </article>
+
+                <!-- Card: Showroom TANGO -->
+                <article class="card f-design" id="showroom-tango">
+                    <div class="pic">
+                        <img src="media/images/Tango-thumbnail.webp" alt="Showroom TANGO Vorschaubild der Titelsequenz">
+                    </div>
+                    <div class="card__body">
+                        <span class="pill">Design</span>
+                        <h3>
+                            <button class="card__open" type="button" aria-expanded="false" aria-controls="panel-showroom-tango">Showroom TANGO</button>
+                        </h3>
+                        <ul class="facts">
+                            <li>Titelsequenz</li>
+                            <li>After Effects</li>
+                            <li>Solo</li>
+                            <li>2026</li>
+                        </ul>
+                        <p class="sub">Titelsequenz zur Eröffnung eines Netzwerkspiels</p>
+                        <p class="notice">Showcase für Visual Design. Akademisches Projekt.</p>
+                        <ul class="tags" aria-label="Kategorien">
+                            <li>Visual Design</li>
+                            <li>Typografie und Farbe</li>
+                            <li>Sound Direction</li>
+                        </ul>
+                    </div>
+                    <span class="card__mark"></span>
+                </article>
+
+                <!-- Case study: mind.set.play. It opens below the row of its card. -->
+                <div class="panel f-learning" id="panel-mind-set-play">
+                    <div class="panel__head">
+                        <span class="pill">Lernen</span>
+                        <h3>mind.set.play</h3>
+                        <button class="icon-button panel__close" type="button" aria-label="Schließen">&times;</button>
+                    </div>
+                    <div class="panel__parts">
+                        <section class="part">
+                            <h4 class="label part__label">Überblick:</h4>
+                            <div class="copy">
+                                <p>Ein Planspiel für Organisationsentwicklung.</p>
+                                <ul>
+                                    <li><strong>Gameplay:</strong> Teilnehmer:innen bearbeiten als fiktive Mitarbeitende Kundenaufträge und erleben unerwartete Ereignisse, Konflikte und Erfolge, wie im echten Arbeitsalltag. Role-Switching-Mechaniken verbinden sich mit simulierten VUCA-Ereignissen (Volatilität, Unsicherheit, Komplexität, Mehrdeutigkeit). Spieler:innen erleben direkt, wie persönliche Haltung und Teamdynamik unter Druck wirken.</li>
+                                    <li><strong>Format:</strong> 90 Minuten Spielrunde mit Gruppencoaching, 4-6 Stunden Gesamtworkshop für 6-18 Personen.</li>
+                                    <li><strong>Rolle:</strong> Konzeption und Game Design, in Co-Creation mit dem Team von VORSPRUNGatwork und der Schirrmacher GmbH.</li>
+                                </ul>
+                            </div>
+                        </section>
+                        <section class="part">
+                            <h4 class="label part__label">Problem:</h4>
+                            <div class="copy">
+                                <p>Ein früherer Versuch, den Beratungsansatz in ein Planspiel zu übersetzen, war nicht gelungen. Das Team war skeptisch gegenüber Game-Based Learning.</p>
+                            </div>
+                        </section>
+                        <section class="part">
+                            <h4 class="label part__label">Prozess:</h4>
+                            <div class="copy">
+                                <p>Entwickelt über sechs Monate in Co-Creation mit dem Team von VORSPRUNGatwork und der Schirrmacher GmbH. Kontinuierliches Stakeholder-Feedback begleitete alle Phasen.</p>
+                                <ol>
+                                    <li><strong>Discovery:</strong> Gespräche mit dem Team über seine Erfahrungen, seine Prozesse und die Ergebnisse der Beratungs- und Trainingsarbeit von VORSPRUNGatwork.</li>
+                                    <li><strong>Design-Rahmen:</strong> Ein Rahmen für Erfahrungen und Ergebnisse als Grundlage des Game Designs.</li>
+                                    <li><strong>Feature-Tests:</strong> Einzelne Features in Iterationen getestet, bis sie ausgereift waren.</li>
+                                    <li><strong>Playtesting:</strong> Wöchentliche Gameplay-Tests mit laufenden Anpassungen an Gameplay, Design, Spielbrett und Regeln.</li>
+                                </ol>
+                            </div>
+                        </section>
+                        <section class="part">
+                            <h4 class="label part__label">Ergebnis:</h4>
+                            <div class="copy">
+                                <p>Erfolgreich in Corporate Training Sessions eingesetzt. Das Spiel hilft Teams und Einzelnen, die Perspektive zu wechseln, und gibt ihnen Gelegenheit, ihre persönliche und gemeinsame Arbeitsweise zu überdenken und neu zu ordnen.</p>
+                            </div>
+                        </section>
+                        <section class="part part--wide">
+                            <h4 class="label part__label">Galerie</h4>
+                            <div class="gal">
+                                <figure>
+                                    <button class="shot" type="button" aria-label="mind.set.play: Übersicht des Brettspiels mit Rollenkarten und VUCA-Mechaniken">
+                                        <img src="media/images/mindsetplay-1.webp" alt="mind.set.play: Übersicht des Brettspiels mit Rollenkarten und VUCA-Mechaniken" loading="lazy">
+                                    </button>
+                                    <figcaption>Übersicht des Brettspiels mit Rollenkarten und VUCA-Mechaniken</figcaption>
+                                </figure>
+                                <figure>
+                                    <button class="shot" type="button" aria-label="mind.set.play: Spielrunde mit Teilnehmer:innen eines Unternehmensteams">
+                                        <img src="media/images/mindsetplay-2.webp" alt="mind.set.play: Spielrunde mit Teilnehmer:innen eines Unternehmensteams" loading="lazy">
+                                    </button>
+                                    <figcaption>Spielrunde mit Teilnehmer:innen eines Unternehmensteams</figcaption>
+                                </figure>
+                                <figure>
+                                    <button class="shot" type="button" aria-label="mind.set.play: Spielmaterial und Leitfaden für die Moderation in der Nahaufnahme">
+                                        <img src="media/images/mindsetplay-3.webp" alt="mind.set.play: Spielmaterial und Leitfaden für die Moderation in der Nahaufnahme" loading="lazy">
+                                    </button>
+                                    <figcaption>Spielmaterial und Leitfaden für die Moderation in der Nahaufnahme</figcaption>
+                                </figure>
+                                <figure>
+                                    <button class="shot" type="button" aria-label="mind.set.play: Nachbesprechung im Workshop in einem Unternehmen">
+                                        <img src="media/images/mindsetplay-4.webp" alt="mind.set.play: Nachbesprechung im Workshop in einem Unternehmen" loading="lazy">
+                                    </button>
+                                    <figcaption>Nachbesprechung im Workshop in einem Unternehmen</figcaption>
+                                </figure>
+                            </div>
+                        </section>
+                    </div>
+                    <div class="quote">
+                        <h4 class="label part__label">Testimonial</h4>
+                        <blockquote>
+                            <p>"Von Anfang an hat Julian die Firmensicht eingenommen und mind.set.play mit unkonventioneller Dramaturgie umgesetzt. Das Spiel spiegelt Alltagsverhalten realistisch wider und treibt Veränderungen voran. Mitspieler loben es durchweg. Julians Beharrlichkeit hat es trotz Widrigkeiten zum Erfolg gebracht. Unternehmen berichten begeistert von Resonanz, weil es Hierarchien und Silodenken in Stunden durchbricht."</p>
+                            <cite>— Bert Kruska, Business Coach, VORSPRUNGatwork</cite>
                         </blockquote>
                     </div>
+                    <div class="links"><a href="https://vorsprungat.work/leistungen/mind-set-play/" target="_blank" rel="noopener" class="btn">Mehr Infos &amp; Buchung</a></div>
+                </div>
 
+                <!-- Case study: Soggy Moggy. It opens below the row of its card. -->
+                <div class="panel f-design" id="panel-soggy-moggy">
+                    <div class="panel__head">
+                        <span class="pill">Design</span>
+                        <h3>Soggy Moggy</h3>
+                        <button class="icon-button panel__close" type="button" aria-label="Schließen">&times;</button>
+                    </div>
+                    <div class="panel__parts">
+                        <section class="part">
+                            <h4 class="label part__label">Überblick:</h4>
+                            <div class="copy">
+                                <p>Eine Stoffkatze springt Plattform für Plattform nach oben, weg von einer steigenden Bedrohung.</p>
+                                <ul>
+                                    <li><strong>Gameplay:</strong> Drei Level, drei Gefahren: Smog in der Stadt, Elektrizität im Aufzugsschacht, Flut am Leuchtturm. Jeder Sprung ist eine bewusste Entscheidung, ohne automatisches Abprallen und ohne Pinball-Effekt. Wespen sind die Gegner: Ein Stomp besiegt sie, eine Berührung kostet ein Leben. Ein Ballon pro Level gibt ein Extraleben. Drei Schwierigkeitsgrade.</li>
+                                    <li><strong>Steuerung:</strong> A/D oder Pfeiltasten zum Bewegen, Leertaste oder Linksklick zum Springen, Z oder Rechtsklick für Aktion, Esc für Pause. Tastatur und Maus funktionieren parallel.</li>
+                                    <li><strong>Format:</strong> Browser Game, etwa 5 bis 10 Minuten pro Run.</li>
+                                    <li><strong>Rolle:</strong> Soloprojekt: Konzept, Game Design, Pixel Art und Umsetzung, mit KI-Unterstützung als Pair-Programming-Partner.</li>
+                                </ul>
+                            </div>
+                        </section>
+                        <section class="part">
+                            <h4 class="label part__label">Problem:</h4>
+                            <div class="copy">
+                                <p>Das Abschlussprojekt der zweijährigen Ausbildung hatte einen festen Auftrag: ein Casual Web Game in HTML5, CSS3 und JavaScript, in einer Bearbeitungszeit von sieben Wochen. Das Rahmenthema war "Plush Toy Combat", offen für eine angrenzende Auslegung in Absprache mit der Lehrkraft.</p>
+                                <ul>
+                                    <li><strong>Geforderter Umfang:</strong> Ein Game Design Document, eigene Medien, der Game Loop, Level- und Interaktionsdesign, Balancing, abgestimmte Steuerung, lokal gespeicherte Scores und ein Gameplay-Video.</li>
+                                    <li><strong>Bewertung:</strong> Drei gleich gewichtete Teile: Game Design und Projektmanagement, Assets und Leveldesign, Programmierung.</li>
+                                    <li><strong>Technische Vorgabe:</strong> Das Spiel musste per Doppelklick von einem USB-Stick starten, ohne Server.</li>
+                                    <li><strong>Auslegung:</strong> Das Plüschtier ist eine Stoffkatze. Der Kampf ist eine Flucht vor steigenden Gefahren in einer warmen Pixelwelt, mit Wespen als Gegnern.</li>
+                                </ul>
+                            </div>
+                        </section>
+                        <section class="part">
+                            <h4 class="label part__label">Prozess:</h4>
+                            <div class="copy">
+                                <p>Umgesetzt in neun Phasen, jede auf einem eigenen Git-Branch und jede im selben Zyklus: verstehen, Annahmen prüfen, planen, umsetzen, verifizieren. Ein tägliches Arbeitsprotokoll dokumentierte den Fortschritt.</p>
+                                <ol>
+                                    <li><strong>Konzept und Planung:</strong> Game Design Document und Projektplan zu Beginn.</li>
+                                    <li><strong>Art-Pipeline:</strong> Pixel Art in Pixelorama gezeichnet, Spritesheets in Photoshop zusammengesetzt, Sprechblasen in Illustrator gezeichnet, Assets mit Python-Skripten verarbeitet.</li>
+                                    <li><strong>Umsetzung:</strong> Reines JavaScript auf HTML Canvas, ohne Framework oder Build-Tool, wegen der USB-Vorgabe. KI diente als Pair-Programming-Partner; jeder Code wurde vor der Verwendung geprüft und integriert.</li>
+                                    <li><strong>Review und Überarbeitung:</strong> Ein Review nach drei Wochen brachte vier Feedbackpunkte der Lehrkraft. Alle vier wurden umgesetzt, darunter ein neues Thema für ein Level, für das fertige Sprites verworfen wurden.</li>
+                                    <li><strong>Balancing und Aufräumen:</strong> Drei Schwierigkeitsgrade durch Playtests abgestimmt, danach ein Durchgang zur Codequalität.</li>
+                                </ol>
+                            </div>
+                        </section>
+                        <section class="part">
+                            <h4 class="label part__label">Ergebnis:</h4>
+                            <div class="copy">
+                                <p>Ein spielbares Browser Game mit drei Leveln, drei Schwierigkeitsgraden, Sound und einem Dialogsystem. Abgegeben mit einem Game Design Document, einem täglichen Arbeitsprotokoll und einem Medienkatalog.</p>
+                            </div>
+                        </section>
+                        <section class="part part--wide">
+                            <h4 class="label part__label">Galerie</h4>
+                            <div class="gal">
+                                <figure>
+                                    <button class="shot" type="button" aria-label="Soggy Moggy - Level 1, die Stadt, mitten im Level: die Katze in Bewegung hinter einem Yihaa!-Ausruf, neben dem Ballon">
+                                        <img src="media/images/soggymoggy-1.webp" alt="Soggy Moggy - Level 1, die Stadt, mitten im Level: die Katze in Bewegung hinter einem Yihaa!-Ausruf, neben dem Ballon" loading="lazy">
+                                    </button>
+                                </figure>
+                                <figure>
+                                    <button class="shot" type="button" aria-label="Soggy Moggy - Ende von Level 2, dem Aufzugsschacht: die Katze auf der Plattform mit der Sprechblase Saved by the Bell!, unter dem Titel Phew!">
+                                        <img src="media/images/soggymoggy-2.webp" alt="Soggy Moggy - Ende von Level 2, dem Aufzugsschacht: die Katze auf der Plattform mit der Sprechblase Saved by the Bell!, unter dem Titel Phew!" loading="lazy">
+                                    </button>
+                                </figure>
+                                <figure>
+                                    <button class="shot" type="button" aria-label="Soggy Moggy - Level 3, der Leuchtturm: die Katze springt an einer Wespe vorbei, während die Flut steigt">
+                                        <img src="media/images/soggymoggy-3.webp" alt="Soggy Moggy - Level 3, der Leuchtturm: die Katze springt an einer Wespe vorbei, während die Flut steigt" loading="lazy">
+                                    </button>
+                                </figure>
+                                <figure>
+                                    <button class="shot" type="button" aria-label="Soggy Moggy - Score-Bildschirm nach dem letzten Level, mit Punkten für Höhe und Wespen, Gesamtwert und Highscore">
+                                        <img src="media/images/soggymoggy-4.webp" alt="Soggy Moggy - Score-Bildschirm nach dem letzten Level, mit Punkten für Höhe und Wespen, Gesamtwert und Highscore" loading="lazy">
+                                    </button>
+                                </figure>
+                            </div>
+                        </section>
+                        <section class="part">
+                            <h4 class="label part__label">Tech Stack:</h4>
+                            <div class="copy">
+                                <ul>
+                                    <li><strong>Entwicklung:</strong> Umgesetzt mit KI-gestütztem Prototyping.</li>
+                                    <li><strong>Vanilla JavaScript ES2022+:</strong> Kein Build-Step, keine externen Bundler.</li>
+                                    <li><strong>HTML Canvas 2D:</strong> 480x640 Pixel im Portrait-Format.</li>
+                                    <li><strong>React via UMD-Bundles:</strong> Overlay-Screens (Start, Pause, Game Over) ohne JSX, weil Babel-Standalone XHR auf file:// blockiert.</li>
+                                    <li><strong>15 flache JS-Module:</strong> Klar getrennte Verantwortlichkeiten.</li>
+                                </ul>
+                            </div>
+                        </section>
+                    </div>
+                    <div class="links">
+                        <a href="https://github.com/JuliGommz/soggy-moggy" target="_blank" rel="noopener noreferrer" class="btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"></path></svg> GitHub</a>
+                        <a href="https://juligommz.github.io/soggy-moggy/" target="_blank" rel="noopener noreferrer" class="btn">Jetzt spielen</a>
+                    </div>
+                </div>
+
+                <!-- Case study: Gourmet Invader. It opens below the row of its card. -->
+                <div class="panel f-production" id="panel-gourmet-invader">
+                    <div class="panel__head">
+                        <span class="pill">Produktion</span>
+                        <h3>Gourmet Invader</h3>
+                        <button class="icon-button panel__close" type="button" aria-label="Schließen">&times;</button>
+                    </div>
+                    <div class="panel__parts">
+                        <section class="part">
+                            <h4 class="label part__label">Überblick:</h4>
+                            <div class="copy">
+                                <p>Entstanden in vier Wochen während der zweijährigen Ausbildung.</p>
+                                <ul>
+                                    <li><strong>Gameplay:</strong> Der außerirdische Feinschmecker Gourmet muss auf der Erde notlanden. Spieler:innen sammeln Zutaten in einem Labyrinth, bringen sie zum Raumschiff, lösen Rezepträtsel und tanken genug Energie für die Heimreise. Ein Level, mit Animation und Sound.</li>
+                                    <li><strong>Steuerung:</strong> WASD oder Pfeiltasten zum Bewegen.</li>
+                                    <li><strong>Format:</strong> Browser-Game-Prototyp. Vierköpfiges Team für Produktion, Design, Programmierung und Sound.</li>
+                                    <li><strong>Rolle:</strong> Produktion: Team-Lead und Projektmanagement. Kreative Mitarbeit an Visual Assets, Animationen und Game Narrative.</li>
+                                </ul>
+                            </div>
+                        </section>
+                        <section class="part">
+                            <h4 class="label part__label">Problem:</h4>
+                            <div class="copy">
+                                <p>Eine erste Teamproduktion mit einer festen Deadline von vier Wochen. Das cross-funktionale Team war neu in agilen Praktiken und offen für Begleitung im Prozess.</p>
+                                <ul>
+                                    <li><strong>Umfang:</strong> Der kreative Anspruch musste zu dem passen, was vier Wochen erlauben.</li>
+                                    <li><strong>Beitrag:</strong> Jedes Teammitglied brauchte einen sinnvollen Anteil am Ergebnis.</li>
+                                    <li><strong>Zusammenhalt:</strong> Das Team musste unter Zeitdruck zusammenbleiben.</li>
+                                </ul>
+                            </div>
+                        </section>
+                        <section class="part">
+                            <h4 class="label part__label">Prozess:</h4>
+                            <div class="copy">
+                                <p>Geführt als agiler Teamprozess mit iterativer Entwicklung. Vier Praktiken trugen ihn:</p>
+                                <ul>
+                                    <li><strong>Selbstorganisation:</strong> Agile Facilitation auf der Grundlage selbstorganisierender Prinzipien.</li>
+                                    <li><strong>Meetingkultur:</strong> Teammeetings moderiert mit Check-in- und Check-out-Runden, als erster Schritt in eine kollaborative Arbeitspraxis für ein Team, das neu in agilen Methoden war.</li>
+                                    <li><strong>Iteration:</strong> Schnelles Prototyping und Anpassung in kurzen Zyklen.</li>
+                                    <li><strong>Koordination und Dokumentation:</strong> Cross-funktionale Koordination zwischen Designer:innen, Programmierer:innen und Sound-Designer:innen, mit einem Game Design Document und Workflow-Protokollen.</li>
+                                </ul>
+                            </div>
+                        </section>
+                        <section class="part">
+                            <h4 class="label part__label">Ergebnis:</h4>
+                            <div class="copy">
+                                <p>Ein spielbarer Prototyp mit einem Level, fristgerecht abgegeben, mit Animation und Sound und einer Vorschau auf Level zwei im Hintergrund der Credits. Visual Assets und Narrative stammen vom Team. Das Peer-Feedback zu Teamdynamik und Zusammenarbeit war positiv.</p>
+                            </div>
+                        </section>
+                        <section class="part part--wide">
+                            <h4 class="label part__label">Galerie</h4>
+                            <div class="gal">
+                                <figure>
+                                    <button class="shot" type="button" aria-label="Gourmet Invader - Gameplay-Szene 1">
+                                        <img src="media/images/gourmet-gameplay-1.webp" alt="Gourmet Invader - Gameplay-Szene 1" loading="lazy">
+                                    </button>
+                                </figure>
+                                <figure>
+                                    <button class="shot" type="button" aria-label="Gourmet Invader - Gameplay-Szene 2">
+                                        <img src="media/images/gourmet-gameplay-2.webp" alt="Gourmet Invader - Gameplay-Szene 2" loading="lazy">
+                                    </button>
+                                </figure>
+                                <figure>
+                                    <button class="shot" type="button" aria-label="Gourmet Invader - Gameplay-Szene 3">
+                                        <img src="media/images/gourmet-gameplay-3.webp" alt="Gourmet Invader - Gameplay-Szene 3" loading="lazy">
+                                    </button>
+                                </figure>
+                                <div>
+                                    <div style="padding:56.25% 0 0 0;position:relative;">
+                                        <iframe src="https://player.vimeo.com/video/1155972528?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479&amp;autoplay=1&amp;muted=1&amp;loop=1" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;top:0;left:0;width:100%;height:100%;" title="gourmet-gameplay1" loading="lazy"></iframe>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
+                        </section>
                     </div>
+                </div>
 
-                    <!-- VORSPRUNGatwork CTA -->
-                    <div class="project-cta-group">
-                        <a href="https://vorsprungat.work/leistungen/mind-set-play/" target="_blank" rel="noopener" class="btn btn--secondary">
-                            Mehr Infos & Buchung
-                        </a>
+                <!-- Case study: Showroom TANGO. It opens below the row of its card. -->
+                <div class="panel f-design" id="panel-showroom-tango">
+                    <div class="panel__head">
+                        <span class="pill">Design</span>
+                        <h3>Showroom TANGO</h3>
+                        <button class="icon-button panel__close" type="button" aria-label="Schließen">&times;</button>
                     </div>
-                </article>
-
-                <!-- Featured Project: Cognitio -->
-                <article class="featured-project" id="cognitio">
-                    <div class="featured-project__header">
-                        <div class="featured-project__image">
-                            <img src="media/images/cognitio-thumbnail.svg" alt="Cognitio neural graph logo" class="featured-thumbnail">
-                        </div>
-                        <div class="featured-project__heading">
-                            <h3 class="featured-project__title"><span class="game-name">Cognitio</span> <span class="project-meta-inline">| Game AI | Unity/C# | 2025</span></h3>
-                            <p class="featured-project__subtitle">Trait-basiertes Entscheidungsframework für persönlichkeitsgetriebene Spielcharaktere</p>
-                        </div>
-                    </div>
-                    <div class="featured-project__content">
-                        <div class="wip-banner">
-                            <span class="wip-banner__icon">◆</span>
-                            <span class="wip-banner__text">Projekt in aktiver Entwicklung</span>
-                        </div>
-                        <div class="featured-project__text">
-                            <p class="featured-project__description">
-                                Cognitio ist ein trait-basiertes Entscheidungsframework für Spielcharaktere.
-                                Jeder Agent bekommt ein psychologisches Profil aus 45 Persönlichkeitseigenschaften
-                                und trifft Entscheidungen selbst. Zwei Charaktere in derselben Situation,
-                                mit unterschiedlicher Persönlichkeit, handeln unterschiedlich. Gebaut mit
-                                Unity 6, ohne externe Abhängigkeiten, nutzbar ohne Code.
-                            </p>
-
-                            <div class="project-section collapsible details-section">
-                                <h4 class="collapsible-header details-header">Mehr Infos <span class="toggle-icon">&#9660;</span></h4>
-                                <div class="collapsible-content">
-
-                                    <div class="project-section collapsible">
-                                        <h4 class="collapsible-header">Design-Herausforderung: <span class="toggle-icon">&#9660;</span></h4>
-                                        <div class="collapsible-content">
-                                            <ul class="project-goals">
-                                                <li><strong>Persönlichkeit als Basis für Entscheidungen:</strong> Behavior Trees und State Machines steuern Agentenverhalten zuverlässig auf Aktionsebene. Warum sich ein Charakter in derselben Situation anders entscheidet als ein anderer, ist dort nicht abgebildet. Entscheidungsverhalten von Agenten (Player/NPCs) weiterzuentwickeln und näher an menschliche Entscheidungsmuster heranzuführen, ist die zentrale Gestaltungsaufgabe.</li>
-                                                <li><strong>Technische Umsetzbarkeit:</strong> Ein realistischeres Persönlichkeitsmodell verarbeitet viele Eigenschaften über mehrere Stufen. Das unter den Echtzeitbedingungen eines Spiels umzusetzen, bei begrenzter Rechenleistung und festem Frame-Budget, bestimmt, ob der Ansatz praktisch einsetzbar ist oder theoretisch bleibt.</li>
-                                                <li><strong>Verständlichkeit und Integration:</strong> Persönlichkeit in Spielen berührt viele Faktoren gleichzeitig und braucht Anbindung an unterschiedliche Komponenten einer Game Engine. Ein System mit dieser Reichweite trotzdem verständlich und integrierbar zu bauen, ist eine eigenständige Designaufgabe.</li>
-                                            </ul>
-                                        </div>
+                    <div class="panel__parts">
+                        <section class="part">
+                            <h4 class="label part__label">Überblick:</h4>
+                            <div class="copy">
+                                <p>80er-Arcade-Energie mit Neon-Typografie und prismatischem Chaos.</p>
+                                <ul>
+                                    <li><strong>Visuelle Idee:</strong> Kühle Maschinenpräzision trifft auf die Freude der Tanzfläche, inspiriert von Señor Coconuts Latin-Cover von Kraftwerks "Showroom Dummies". Derselbe Kontrast zieht sich durch die Geschichte des Spiels: ein futuristisches Ritual für Paare, live übertragen aus einem Showroom.</li>
+                                    <li><strong>Format:</strong> Titelsequenz mit Loop-Version, erstellt in Adobe After Effects.</li>
+                                    <li><strong>Rolle:</strong> Soloprojekt: Konzept, Visual Design und Sound Direction mit KI-generierter Musik.</li>
+                                    <li><strong>Das Spiel:</strong> Showroom Tango ist ein kooperatives 2D-Top-down-Bullet-Hell für zwei Spieler:innen, umgesetzt als Unity-Prototyp. Sein Motto: Überleben wird zum Partnertanz, bei dem Abstimmung mehr zählt als perfekte Schritte. Der Prototyp wurde fertiggestellt und funktioniert. Diese Karte zeigt seine Eröffnungssequenz im Menü, nicht das Spiel.</li>
+                                </ul>
+                            </div>
+                        </section>
+                        <section class="part">
+                            <h4 class="label part__label">Problem:</h4>
+                            <div class="copy">
+                                <p>Das Spiel brauchte eine Eröffnungssequenz im Menü, die den Ton setzt, bevor das Spiel beginnt.</p>
+                            </div>
+                        </section>
+                        <section class="part">
+                            <h4 class="label part__label">Prozess:</h4>
+                            <div class="copy">
+                                <p>Zwei gleich gewichtete Stränge prägten die Sequenz:</p>
+                                <ul>
+                                    <li><strong>Visual Design:</strong> Pixelige Typografie, dynamische Farbgestaltung, Timing und atmosphärische Wirkung.</li>
+                                    <li><strong>Sound:</strong> Musik mit Suno (KI) generiert und auf die Bilder abgestimmt. Im Menü des Spiels läuft der Track zur Sequenz und setzt die Stimmung, bevor das Spiel beginnt.</li>
+                                </ul>
+                            </div>
+                        </section>
+                        <section class="part">
+                            <h4 class="label part__label">Ergebnis:</h4>
+                            <div class="copy">
+                                <p>Eine fertige Titelsequenz mit Loop-Version, zu sehen in der Galerie unten.</p>
+                            </div>
+                        </section>
+                        <section class="part part--wide">
+                            <h4 class="label part__label">Galerie</h4>
+                            <div class="gal">
+                                <figure>
+                                    <button class="shot" type="button" aria-label="Showroom TANGO - Eröffnung mit Neon-Typografie">
+                                        <img src="media/images/Tango-1.webp" alt="Showroom TANGO - Eröffnung mit Neon-Typografie" loading="lazy">
+                                    </button>
+                                </figure>
+                                <figure>
+                                    <button class="shot" type="button" aria-label="Showroom TANGO - Prisma-Effekte">
+                                        <img src="media/images/Tango-2.webp" alt="Showroom TANGO - Prisma-Effekte" loading="lazy">
+                                    </button>
+                                </figure>
+                                <figure>
+                                    <button class="shot" type="button" aria-label="Showroom TANGO - Bullet-Hell-Explosion">
+                                        <img src="media/images/Tango-3.webp" alt="Showroom TANGO - Bullet-Hell-Explosion" loading="lazy">
+                                    </button>
+                                </figure>
+                                <div>
+                                    <div style="padding:56.25% 0 0 0;position:relative;">
+                                        <iframe src="https://player.vimeo.com/video/1155971439?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479&amp;autoplay=1&amp;muted=1&amp;loop=1" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;" title="Tango_Animation" loading="lazy"></iframe>
                                     </div>
-
-                                    <div class="project-section collapsible">
-                                        <h4 class="collapsible-header">Mein Ansatz: <span class="toggle-icon">&#9660;</span></h4>
-                                        <div class="collapsible-content">
-                                            <ul class="project-goals">
-                                                <li><strong>Persönlichkeitsprofil:</strong> Jeder Charakter bekommt während der Entwicklung ein Profil aus vier psychologischen Kategorien: emotional, sozial, kognitiv und moralisch. Aus diesem Profil leitet das System seine Entscheidungen ab.</li>
-                                                <li><strong>Selbstständige Interpretation:</strong> Ziel ist, dass neue Situationen keine neuen Skripte brauchen, weil der Charakter sie selbst interpretiert.</li>
-                                            </ul>
-                                        </div>
-                                    </div>
-
-                                    <div class="project-section collapsible">
-                                        <h4 class="collapsible-header">Projektziele: <span class="toggle-icon">&#9660;</span></h4>
-                                        <div class="collapsible-content">
-                                            <ul class="project-goals">
-                                                <li><strong>Transparenz:</strong> Jede Entscheidung gibt eine vollständige Score-Aufschlüsselung aus. Entwickler können Charakterverhalten debuggen und vorhersagen.</li>
-                                                <li><strong>Performance:</strong> Das LOD-System stuft die Evaluierungstiefe je nach Relevanz in drei Stufen ab (Full / Reduced / Minimal) und ist auf 200 gleichzeitige Agenten bei 60 fps als Skalierungsziel ausgelegt.</li>
-                                                <li><strong>No-Code-Konfiguration:</strong> Das Kernprodukt ist für Konfiguration ohne Code ausgelegt. Charaktere, Kontext und Verbindungen lassen sich über den Unity Inspector einrichten, ohne C#-Kenntnisse vorauszusetzen.</li>
-                                                <li><strong>Erweiterbarkeit:</strong> Für eigene Anforderungen gibt es direkten Zugriff auf die Entscheidungslogik. Eigene Evaluatoren, Trait-Definitionen und Algorithmen lassen sich integrieren, ohne den Kern des Frameworks anzupassen.</li>
-                                            </ul>
-                                        </div>
-                                    </div>
-
-                                    <p class="project-github-link"><a href="https://github.com/JuliGommz/CognitionAI" target="_blank" rel="noopener noreferrer"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg> GitHub</a></p>
-
                                 </div>
                             </div>
-                        </div>
+                        </section>
                     </div>
-
-                    <!-- Gallery Placeholder (auskommentiert bis Content verfügbar)
-                    <div class="project-gallery collapsible">
-                        <h4 class="gallery-title collapsible-header">Galerie <span class="toggle-icon">&#9660;</span></h4>
-                        <div class="collapsible-content">
-                            <p class="placeholder-note">Visuelle Dokumentation folgt. Projekt in aktiver Entwicklung.</p>
-                        </div>
-                    </div>
-                    -->
-                </article>
-            </div>
-
-            <!-- Featured Project #2: Creative Production Range -->
-            <article class="featured-project">
-                <div class="project-header-simple">
-                    <h3 class="featured-project__title">Creative Production Portfolio | Ausbildungsprojekte SRH Heidelberg | 2024-2025</h3>
-                    <p class="project-intro">
-                        Die folgenden Projekte entstanden im Rahmen meiner Ausbildung zum Game & Multimedia Design
-                        an der SRH Heidelberg. Sie demonstrieren meine Bandbreite in technischer Umsetzung,
-                        visueller Gestaltung und interdisziplinärer Teamarbeit – vom 3D-Design über
-                        JavaScript-Entwicklung bis zur Animation.
-                    </p>
-                </div>
-
-                <div class="project-mini">
-                    <h4 class="project-mini__title"><span class="game-name">Journey</span> <span class="project-meta-inline">|Game Concept & Narrative Design | Unity 3D | Solo | 2025</span></h4>
-                    <img src="media/images/journey-thumbnail.webp" alt="Journey 3D game thumbnail" class="project-mini-thumb">
-                    <p><strong><em>First-Person Contemplative Experience über die Wiederentdeckung einfacher Lebensfreuden – ein Kobold erkundet fünf Stationen der Achtsamkeit und findet zurück zu dem, was wirklich zählt.</em></strong></p>
-                    <p>Story-getriebenes Quest-System in Fantasy-3D-Welt. Zentrale Botschaft: "Wir haben das schon und vergessen es oft" – Erinnerung an die Schönheit des Alltäglichen. Fünf contemplative Stationen: Nourishment (Apple), Refreshment (Lake), Rest (Meadow), Reflection (Statue), Transition (Portal). 5-10 Minuten meditative Erfahrung.</p>
-                    <p>Handgemachte Fantasy-Ästhetik mit emotionaler Wärme. Alle 3D-Assets in Blender erstellt – Kobold-Charakter, Environments, interaktive Objekte. Fokus auf Achtsamkeit, Gegenwart und bewusste Wahrnehmung. Unity-Implementation mit AI-gestützter Code-Entwicklung. Einfach zugänglich, emotional tiefgreifend.</p>
-
-                    <h5 class="mini-gallery-title">Galerie</h5>
-                    <div class="mini-gallery">
-                        <div class="gallery-item-mini" data-lightbox="journey-1">
-                            <img src="media/images/Journey-1.webp" alt="Journey - Main scene" loading="lazy">
-                        </div>
-                        <div class="gallery-item-mini" data-lightbox="journey-2">
-                            <img src="media/images/Journey-2.webp" alt="Journey - Environment design" loading="lazy">
-                        </div>
-                        <div class="gallery-item-mini" data-lightbox="journey-3">
-                            <img src="media/images/Journey-3.webp" alt="Journey - Gameplay scene" loading="lazy">
-                        </div>
-                        <div class="gallery-item-mini video-item" data-lightbox="journey-video">
-                            <div style="padding:58.45% 0 0 0;position:relative;">
-                                <iframe src="https://player.vimeo.com/video/1155971950?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479&amp;autoplay=1&amp;muted=1" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;top:0;left:0;width:100%;height:100%;" title="Journey"></iframe>
-                            </div>
-                        </div>
-                    </div>
-                    <p class="project-github-link"><a href="https://github.com/JuliGommz/Journey_v3_0" target="_blank" rel="noopener noreferrer"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg> GitHub</a></p>
-                </div>
-
-                <div class="project-mini">
-                    <h4 class="project-mini__title"><span class="game-name">Gourmet Invader</span> <span class="project-meta-inline">|Project Management & Design | JavaScript Game | Team | 2025</span></h4>
-                    <img src="media/images/gourmet-thumbnail.webp" alt="Gourmet Invader game thumbnail" class="project-mini-thumb">
-                    <p><strong><em>Außerirdischer Feinschmecker Gourmet muss nach Notlandung auf der Erde Köstlichkeiten sammeln, Rätsel lösen und Energie tanken für die Heimreise.</em></strong></p>
-                    <p>Project Management und kreative Mitgestaltung für JavaScript-Game. Agile Team-Facilitation mit selbstorganisierenden Prinzipien und iterativen Check-ins zur Förderung von Teamdynamik und Zielorientierung.</p>
-                    <p>Cross-functional Coordination zwischen Designern, Programmierern und Sound-Designern. Kreative Mitarbeit an Visual Assets und Game Narrative. Erfolgreich veröffentlicht trotz enger Deadline.</p>
-
-                    <h5 class="mini-gallery-title">Galerie</h5>
-                    <div class="mini-gallery">
-                        <div class="gallery-item-mini" data-lightbox="gourmet-1">
-                            <img src="media/images/gourmet-gameplay-1.webp" alt="Gourmet Invader - Gameplay scene 1" loading="lazy">
-                        </div>
-                        <div class="gallery-item-mini" data-lightbox="gourmet-2">
-                            <img src="media/images/gourmet-gameplay-2.webp" alt="Gourmet Invader - Gameplay scene 2" loading="lazy">
-                        </div>
-                        <div class="gallery-item-mini" data-lightbox="gourmet-3">
-                            <img src="media/images/gourmet-gameplay-3.webp" alt="Gourmet Invader - Gameplay scene 3" loading="lazy">
-                        </div>
-                        <div class="gallery-item-mini video-item" data-lightbox="gourmet-video">
-                            <div style="padding:56.25% 0 0 0;position:relative;">
-                                <iframe src="https://player.vimeo.com/video/1155972528?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479&amp;autoplay=1&amp;muted=1&amp;loop=1" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;top:0;left:0;width:100%;height:100%;" title="gourmet-gameplay1"></iframe>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="project-mini">
-                    <h4 class="project-mini__title"><span class="game-name">Chest Quest</span> <span class="project-meta-inline">|Problemlösungsstrategie | Unity 2D | Solo | 2025</span></h4>
-                    <img src="media/images/chest-thumbnail.webp" alt="Chest Quest game thumbnail" class="project-mini-thumb">
-                    <p><strong><em>Dungeon gerät durch wilde Magie außer Kontrolle, Items fallen unkontrolliert – hungrige Schatztruhe nutzt die Chance, frisst alles und entschärft dabei unbeabsichtigt das Chaos.</em></strong></p>
-                    <p>Erstes Solo-Game-Projekt mit klarer Herausforderung: Unity-Prototyp entwickeln ohne Programmierkenntnisse. Die Lösung war ein strukturierter AI-Workflow – von ChatGPT über Claude bis heute hauptsächlich Claude Code.</p>
-                    <p>Entwicklung systematischer Prozesse für Prompt-Engineering, Memory-Management und kontinuierliche Dokumentation. In Absprache mit Dozenten wurden transparente Attributionsstandards etabliert. Dieser Ansatz bildet bis heute die Grundlage für professionellen AI-Tool-Einsatz in der Produktion und wird laufend weiterentwickelt.</p>
-
-                    <h5 class="mini-gallery-title">Galerie</h5>
-                    <div class="mini-gallery">
-                        <div class="gallery-item-mini" data-lightbox="chest-2">
-                            <img src="media/images/Chest-2.webp" alt="Chest Quest - UI design" loading="lazy">
-                        </div>
-                        <div class="gallery-item-mini" data-lightbox="chest-3">
-                            <img src="media/images/Chest-3.webp" alt="Chest Quest - Level design" loading="lazy">
-                        </div>
-                        <div class="gallery-item-mini" data-lightbox="chest-4">
-                            <img src="media/images/Chest-4.webp" alt="Chest Quest - Character and environment" loading="lazy">
-                        </div>
-                        <div class="gallery-item-mini video-item" data-lightbox="chest-video">
-                            <div style="padding:56.25% 0 0 0;position:relative;">
-                                <iframe src="https://player.vimeo.com/video/1155972859?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479&amp;autoplay=1&amp;muted=1&amp;loop=1" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;top:0;left:0;width:100%;height:100%;" title="Chest"></iframe>
-                            </div>
-                        </div>
-                    </div>
-                    <p class="project-github-link"><a href="https://github.com/JuliGommz/Chest-Quest" target="_blank" rel="noopener noreferrer"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg> GitHub</a></p>
-                </div>
-
-                <div class="project-mini">
-                    <h4 class="project-mini__title"><span class="game-name">Showroom TANGO</span> <span class="project-meta-inline">|Animation Design | After Effects | Solo | 2026</span></h4>
-                    <img src="media/images/Tango-thumbnail.webp" alt="Showroom TANGO animation thumbnail" class="project-mini-thumb">
-                    <p><strong><em>Titelsequenz für Multiplayer-Game – 80er-Arcade-Energie mit Neon-Typografie und prismatischem Chaos, die den Ton setzen bevor das Gameplay startet. Überleben wird zum Partnertanz, bei dem Abstimmung mehr zählt als perfekte Schritte.</em></strong></p>
-                    <p>Titelsequenz für Unity Multiplayer-Spiel "Showroom Tango". Fokus: Motion Design und atmosphärische Visuals. Erstellt in Adobe After Effects.</p>
-                    <p>Pixelige Typografie, dynamische Farbgestaltung, Timing und atmosphärische Wirkung als Schwerpunkte. Zeigt Motion Design- und Visual Design-Kompetenz für Game Title Sequences.</p>
-
-                    <h5 class="mini-gallery-title">Galerie</h5>
-                    <div class="mini-gallery">
-                        <div class="gallery-item-mini" data-lightbox="tango-1">
-                            <img src="media/images/Tango-1.webp" alt="Showroom TANGO - Neon typography opening" loading="lazy">
-                        </div>
-                        <div class="gallery-item-mini" data-lightbox="tango-2">
-                            <img src="media/images/Tango-2.webp" alt="Showroom TANGO - Prism effects" loading="lazy">
-                        </div>
-                        <div class="gallery-item-mini" data-lightbox="tango-3">
-                            <img src="media/images/Tango-3.webp" alt="Showroom TANGO - Bullet hell explosion" loading="lazy">
-                        </div>
-                        <div class="gallery-item-mini video-item" data-lightbox="tango-video">
-                            <div style="padding:56.25% 0 0 0;position:relative;">
-                                <iframe src="https://player.vimeo.com/video/1155971439?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479&amp;autoplay=1&amp;muted=1&amp;loop=1" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;" title="Tango_Animation"></iframe>
-                            </div>
-                        </div>
-                    </div>
-                    <p class="project-github-link"><a href="https://github.com/JuliGommz/Showroom_Tango" target="_blank" rel="noopener noreferrer"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg> GitHub</a></p>
-                </div>
-
-                <div class="approach-card">
-                    <h4 class="approach-card__title">Meine Arbeitsweise</h4>
-                    <p class="approach-card__text">
-                        Diese Projekte zeigen, wie ich arbeite: von der konzeptionellen Idee über gestalterische Entwicklung bis zur technischen Umsetzung. Dabei verbinde ich konzeptionelle und gestalterische Arbeit mit prototypischer Umsetzungskompetenz und behalte dabei die Perspektive, für wen und warum etwas entsteht.
-                    </p>
-                </div>
-            </article>
-        </div>
-    </section>
-
-    <!-- SECTION 5: HINTERGRUND -->
-    <section id="background" class="section section--tinted">
-        <div class="container">
-            <div class="section__header">
-                <h2 class="section__title">Hintergrund</h2>
-                <!-- Option 3: Als Subheadline -->
-                <p class="background-lead">
-                    Ausbildung Game & Multimedia Design (Abschluss 2026), zuvor Magister Artium in Erziehungswissenschaft, Psychologie und Soziologie sowie Ausbildungen als Systemischer Coach und Business Trainer.
-                </p>
-            </div>
-
-            <!-- Option 2: Als Card (auskommentiert) -->
-            <!--
-            <div class="background-intro-card">
-                <p>
-                    Ausbildung Game & Multimedia Design (SRH Heidelberg, Abschluss 2026), zuvor Magister Artium in Erziehungswissenschaft, Psychologie und Soziologie sowie Ausbildungen als Systemischer Coach und Business Trainer.
-                </p>
-            </div>
-            -->
-
-            <div class="background-content">
-
-                <p>
-                    Bei <span style="font-weight: 600;">VORSPRUNGatwork</span> habe ich im Bereich Organisationsentwicklung gearbeitet und dort Management Training Programme, Facilitation Frameworks und Culture Transformation Projekte konzipiert.
-                </p>
-
-                <p>
-                    Diese Kombination ermöglicht mir, Lernprozesse psychologisch zu durchdringen und technisch umzusetzen. Ob Trainings-Konzepte, Game Mechanics oder Interactive Experiences: Das Prinzip bleibt dasselbe. Direktes Erfahren und Erleben schaffen professionelles Wachstum und nachhaltige Haltungsveränderung.
-                </p>
-            </div>
-        </div>
-    </section>
-
-    <!-- SECTION 6: KONTAKT -->
-    <section id="contact" class="section">
-        <div class="container">
-            <div class="section__header">
-                <h2 class="section__title">Kontakt</h2>
-            </div>
-
-            <div class="contact-wrapper">
-                <div class="contact-info">
-                    <h3>Bereit für Ihr Projekt?</h3>
-                </div>
-
-                <div class="contact-grid-new">
-                    <div class="contact-details-left">
-                        <p><strong>Email:</strong><br><a href="mailto:juliangomez@gmx.de">juliangomez@gmx.de</a></p>
-                        <p><strong>Telefon:</strong><br><a href="tel:+4917622057364">+49 176 22057364</a></p>
-                    </div>
-                    <div class="contact-details-right">
-                        <p><strong>LinkedIn:</strong><br><a href="https://linkedin.com/in/julian-gomez-hd" target="_blank" rel="noopener noreferrer">linkedin.com/in/julian-gomez-hd</a></p>
-                    </div>
-                    <div class="contact-cta">
-                        <a href="mailto:juliangomez@gmx.de" class="btn btn--primary">Nachricht senden</a>
-                        <a href="https://github.com/JuliGommz" class="btn btn--secondary" target="_blank" rel="noopener noreferrer">GitHub</a>
-                    </div>
+                    <div class="links"><a href="https://github.com/JuliGommz/Showroom_Tango" target="_blank" rel="noopener noreferrer" class="btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"></path></svg> GitHub</a></div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- LIGHTBOX -->
-    <div class="lightbox" id="lightbox">
-        <button class="lightbox-close" id="lightbox-close" aria-label="Close lightbox">&times;</button>
-        <button class="lightbox-arrow lightbox-arrow--left" id="lightbox-prev" aria-label="Previous image">&#10094;</button>
-        <div class="lightbox-content" id="lightbox-content">
-            <!-- Image will be injected here -->
-        </div>
-        <button class="lightbox-arrow lightbox-arrow--right" id="lightbox-next" aria-label="Next image">&#10095;</button>
-    </div>
+        <!-- ABOUT ME -->
+        <section class="wrap band" id="about">
+            <div class="sec-head">
+                <h2>Über mich</h2>
+            </div>
+            <div class="about">
+                <p class="about__lead">Creative Producer für Projekte rund um Lernen, Unterhaltung oder beides. Design, Planung, Koordination: vom ersten Konzept bis zum fertigen Produkt.</p>
+                <dl class="about__rows">
+                    <div class="about__row">
+                        <dt>Kerndisziplinen:</dt>
+                        <dd><span>Instructional Design, Systemisches Denken, Laterales Denken.</span></dd>
+                    </div>
+                    <div class="about__row">
+                        <dt>Werkzeuge:</dt>
+                        <dd><span>Spielbasiertes Design, Creative Prototyping, Produktionskoordination.</span></dd>
+                    </div>
+                    <div class="about__row">
+                        <dt>Fokus:</dt>
+                        <dd><span>Lernformate, Spiele, Produktprototypen für Unternehmen, Institutionen, Studios.</span></dd>
+                    </div>
+                    <div class="about__row">
+                        <dt>Hintergrund:</dt>
+                        <dd>
+                            <span>Magister Artium in Erziehungswissenschaft, Psychologie, Soziologie (Universität Heidelberg).</span>
+                            <span>Zweijährige Ausbildung in Game- und Multimedia-Entwicklung (SRH Fachschulen, 2024-2026).</span>
+                            <span>Training, Coaching (seit 2013), Organisationsentwicklung (seit 2018), Game-Produktion (seit 2024).</span>
+                        </dd>
+                    </div>
+                </dl>
+            </div>
+        </section>
 
-    <!-- Main JavaScript -->
-    <script src="js/main-old-layout.js?v=20260220"></script>
+        <!-- CONTACT -->
+        <section class="wrap band" id="contact">
+            <div class="sec-head">
+                <h2>Kontakt</h2>
+            </div>
+            <div class="contact">
+                <div class="contact__say">
+                    <h3>Offen für neue Rollen</h3>
+                    <p>Offen für Rollen rund um Lernen, Unterhaltung oder beides: Produktion, Design, Koordination.</p>
+                    <div class="actions">
+                        <a class="btn btn--primary btn--small" href="mailto:juliangomez@gmx.de">Kontakt aufnehmen</a>
+                        <a class="social" href="https://linkedin.com/in/julian-gomez-hd" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg></a>
+                        <a class="social" href="https://github.com/JuliGommz" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"></path></svg></a>
+                    </div>
+                </div>
+                <dl class="contact__ways">
+                    <div class="contact__way">
+                        <dt>E-Mail:</dt>
+                        <dd><a href="mailto:juliangomez@gmx.de">juliangomez@gmx.de</a></dd>
+                    </div>
+                    <div class="contact__way">
+                        <dt>Telefon:</dt>
+                        <dd><a href="tel:+4917622057364">+49 176 22057364</a></dd>
+                    </div>
+                    <div class="contact__way">
+                        <dt>LinkedIn:</dt>
+                        <dd><a href="https://linkedin.com/in/julian-gomez-hd" target="_blank" rel="noopener noreferrer">linkedin.com/in/julian-gomez-hd</a></dd>
+                    </div>
+                </dl>
+            </div>
+        </section>
+    </main>
 
-    <!-- Vimeo Player API -->
-    <script src="https://player.vimeo.com/api/player.js"></script>
+    <!-- Large picture view -->
+    <dialog class="viewer" id="viewer" aria-label="Galerie">
+        <button id="viewer-close" type="button" aria-label="Großansicht schließen">&times;</button>
+        <button id="viewer-prev" type="button" aria-label="Vorheriges Bild">&#10094;</button>
+        <img id="viewer-picture" src="" alt="">
+        <button id="viewer-next" type="button" aria-label="Nächstes Bild">&#10095;</button>
+    </dialog>
+
+    <!-- Script: mode button, menu, case studies, large picture view -->
+    <script src="js/main.js?v=20261201"></script>
 
 </body>
 </html>
