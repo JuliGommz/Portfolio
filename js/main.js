@@ -1,578 +1,208 @@
 /**
- * Portfolio JavaScript - Production Version
- * Julian Gomez - Learning Experience Designer & Creative Producer
+ * Portfolio JavaScript - grid design
+ * Julian Gomez - Creative Producer
+ *
+ * Used by the English page (index-en.html) and the German page
+ * (index.html). All words stand in the pages; this file holds none.
  *
  * Features:
- * - Responsive Navigation with Mobile Menu
- * - Image & Vimeo Video Lightbox Gallery
- * - Smooth Scroll Navigation
- * - Language Toggle (Placeholder)
- * - Collapsible Sections
+ * - Light and dark mode, switched by hand with the round button
+ * - Menu button on small screens
+ * - Project cards: a card opens its case study in a panel below its row
+ * - Large picture view for the gallery pictures
  *
- * @version 3.0.0
+ * For check pictures: ?theme=dark or ?theme=light sets a mode,
+ * ?open=soggy-moggy opens a project when the page loads.
+ *
+ * @version 4.0.0
  * @author Julian Gomez
  */
 
 'use strict';
 
-// ============================================================================
-// CONFIGURATION
-// ============================================================================
+var openCard = null;   /* the card whose panel is open */
+var viewerShots = [];  /* pictures of the gallery in the large view */
+var viewerIndex = 0;
 
-const CONFIG = {
-    DEBUG_MODE: false, // Set to false for production
-    SCROLL_THROTTLE: 100, // ms
-    NOTIFICATION_DURATION: 2100 // ms
-};
+/* ---------- small helpers ---------- */
 
-/**
- * Safe console logging that respects DEBUG_MODE
- * @param {...any} args - Arguments to log
- */
-function debugLog(...args) {
-    if (CONFIG.DEBUG_MODE && console && console.log) {
-        console.log('[Portfolio]', ...args);
+function byId(id) {
+    return document.getElementById(id);
+}
+
+function each(list, action) {
+    Array.prototype.forEach.call(list, action);
+}
+
+/* ---------- light and dark mode ---------- */
+
+function currentMode() {
+    var chosen = document.documentElement.getAttribute('data-theme');
+    if (chosen) { return chosen; }
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+
+function switchMode() {
+    var next = currentMode() === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try {
+        window.localStorage.setItem('theme', next);
+    } catch (error) {
+        /* The mode still changes; it is only not remembered */
     }
 }
 
-/**
- * Safe error logging
- * @param {string} context - Context where error occurred
- * @param {Error} error - Error object
- */
-function logError(context, error) {
-    if (console && console.error) {
-        console.error(`[Portfolio Error - ${context}]`, error);
-    }
+/* ---------- menu on small screens ---------- */
+
+function toggleMenu() {
+    var open = byId('menu').classList.toggle('is-open');
+    byId('menu-button').setAttribute('aria-expanded', open ? 'true' : 'false');
 }
 
-// ============================================================================
-// STATE MANAGEMENT
-// ============================================================================
-
-const state = {
-    currentLang: 'de',
-    lightboxImages: [],
-    currentImageIndex: 0,
-    isLightboxOpen: false
-};
-
-// ============================================================================
-// UTILITY FUNCTIONS
-// ============================================================================
-
-/**
- * Sanitize string to prevent XSS attacks
- * @param {string} str - String to sanitize
- * @returns {string} Sanitized string
- */
-function sanitizeHTML(str) {
-    const temp = document.createElement('div');
-    temp.textContent = str;
-    return temp.innerHTML;
+function closeMenu() {
+    byId('menu').classList.remove('is-open');
+    byId('menu-button').setAttribute('aria-expanded', 'false');
 }
 
-/**
- * Throttle function execution for performance
- * @param {Function} func - Function to throttle
- * @param {number} delay - Delay in milliseconds
- * @returns {Function} Throttled function
- */
-function throttle(func, delay) {
-    let lastCall = 0;
-    return function (...args) {
-        const now = Date.now();
-        if (now - lastCall >= delay) {
-            lastCall = now;
-            return func.apply(this, args);
-        }
-    };
+/* ---------- project cards and their panels ---------- */
+
+function buttonOf(card) {
+    return card.querySelector('.card__open');
 }
 
-// ============================================================================
-// NAVIGATION & HEADER
-// ============================================================================
+function panelOf(card) {
+    return byId(buttonOf(card).getAttribute('aria-controls'));
+}
 
-/**
- * Initialize header scroll effect with throttling for performance
- */
-function initHeaderScroll() {
-    const header = document.querySelector('.header');
-    if (!header) {
-        debugLog('Header element not found');
+/* Put the panel below the row of the chosen card */
+function placePanel(panel, card) {
+    var grid = byId('projects');
+    var cards = Array.prototype.slice.call(grid.querySelectorAll('.card'));
+    var columns = window.getComputedStyle(grid).gridTemplateColumns.split(' ').length;
+    var index = cards.indexOf(card);
+    var lastInRow = Math.min(cards.length - 1, Math.floor(index / columns) * columns + columns - 1);
+    cards[lastInRow].after(panel);
+}
+
+/* A video starts again from a fresh copy, so it stops playing while
+   its panel is closed */
+function stopVideos(panel) {
+    each(panel.querySelectorAll('iframe'), function (frame) {
+        frame.replaceWith(frame.cloneNode(true));
+    });
+}
+
+function closePanel() {
+    if (!openCard) { return; }
+    var panel = panelOf(openCard);
+    panel.classList.remove('is-open');
+    stopVideos(panel);
+    openCard.classList.remove('is-open');
+    buttonOf(openCard).setAttribute('aria-expanded', 'false');
+    openCard = null;
+}
+
+/* Open the panel of a card; a second call for it closes the panel */
+function togglePanel(card) {
+    var wasOpen = openCard === card;
+    closePanel();
+
+    if (wasOpen) {
+        /* Back to the card the reader came from */
+        buttonOf(card).focus();
+        card.scrollIntoView({ block: 'nearest' });
         return;
     }
 
-    const handleScroll = throttle(() => {
-        if (window.scrollY > 50) {
-            header.classList.add('scrolled');
-        } else {
-            header.classList.remove('scrolled');
-        }
-    }, CONFIG.SCROLL_THROTTLE);
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    debugLog('Header scroll initialized');
+    var panel = panelOf(card);
+    placePanel(panel, card);
+    panel.classList.add('is-open');
+    card.classList.add('is-open');
+    buttonOf(card).setAttribute('aria-expanded', 'true');
+    openCard = card;
+    panel.scrollIntoView({ block: 'start' });
 }
 
-/**
- * Initialize mobile menu toggle
- */
-function initMobileMenu() {
-    const toggle = document.querySelector('.nav__toggle');
-    const menu = document.querySelector('.nav__menu');
-
-    if (!toggle || !menu) return;
-
-    toggle.addEventListener('click', () => {
-        toggle.classList.toggle('active');
-        menu.classList.toggle('active');
-    });
-
-    // Close menu when clicking on a link
-    const menuLinks = menu.querySelectorAll('a');
-    menuLinks.forEach(link => {
-        link.addEventListener('click', () => {
-            toggle.classList.remove('active');
-            menu.classList.remove('active');
+function setUpCards() {
+    each(document.querySelectorAll('.card'), function (card) {
+        buttonOf(card).addEventListener('click', function () { togglePanel(card); });
+        panelOf(card).querySelector('.panel__close').addEventListener('click', function () {
+            togglePanel(card);
         });
     });
 
-    // Close menu when clicking outside
-    document.addEventListener('click', (e) => {
-        if (!toggle.contains(e.target) && !menu.contains(e.target)) {
-            toggle.classList.remove('active');
-            menu.classList.remove('active');
+    /* Escape closes the open panel, unless the large view is open */
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && openCard && !byId('viewer').open) {
+            togglePanel(openCard);
         }
+    });
+
+    /* Keep the panel under the right row when the width changes */
+    window.addEventListener('resize', function () {
+        if (openCard) { placePanel(panelOf(openCard), openCard); }
     });
 }
 
-// ============================================================================
-// SMOOTH SCROLL
-// ============================================================================
+/* ---------- large picture view ---------- */
 
-/**
- * Initialize smooth scroll for anchor links
- */
-function initSmoothScroll() {
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            const href = this.getAttribute('href');
+function showShot() {
+    var image = viewerShots[viewerIndex].querySelector('img');
+    byId('viewer-picture').src = image.src;
+    byId('viewer-picture').alt = image.alt;
+}
 
-            if (href === '#') {
-                e.preventDefault();
-                return;
-            }
+function openViewer(button) {
+    viewerShots = Array.prototype.slice.call(button.closest('.gal').querySelectorAll('.shot'));
+    viewerIndex = viewerShots.indexOf(button);
+    showShot();
+    byId('viewer').showModal();
+}
 
-            const targetElement = document.querySelector(href);
+function stepViewer(step) {
+    viewerIndex = (viewerIndex + step + viewerShots.length) % viewerShots.length;
+    showShot();
+}
 
-            if (targetElement) {
-                e.preventDefault();
+function setUpViewer() {
+    var viewer = byId('viewer');
 
-                // Account for fixed header height
-                const headerHeight = document.querySelector('.header')?.offsetHeight || 60;
-                const targetPosition = targetElement.offsetTop - headerHeight;
+    each(document.querySelectorAll('.shot'), function (button) {
+        button.addEventListener('click', function () { openViewer(button); });
+    });
 
-                window.scrollTo({
-                    top: targetPosition,
-                    behavior: 'smooth'
-                });
-            }
-        });
+    byId('viewer-close').addEventListener('click', function () { viewer.close(); });
+    byId('viewer-prev').addEventListener('click', function () { stepViewer(-1); });
+    byId('viewer-next').addEventListener('click', function () { stepViewer(1); });
+
+    /* A click beside the picture closes the view */
+    viewer.addEventListener('click', function (event) {
+        if (event.target === viewer) { viewer.close(); }
+    });
+
+    viewer.addEventListener('keydown', function (event) {
+        if (event.key === 'ArrowLeft') { stepViewer(-1); }
+        if (event.key === 'ArrowRight') { stepViewer(1); }
     });
 }
 
-// ============================================================================
-// LIGHTBOX FUNCTIONALITY
-// ============================================================================
+/* ---------- start ---------- */
 
-/**
- * Initialize lightbox for gallery images and videos
- */
-function initLightbox() {
-    // Get all gallery containers (main galleries and mini galleries)
-    const galleryContainers = document.querySelectorAll('.gallery-grid, .mini-gallery');
+function start() {
+    byId('mode-button').addEventListener('click', switchMode);
 
-    galleryContainers.forEach(container => {
-        // Get all gallery items within this container (images and Vimeo embeds)
-        const galleryItems = Array.from(container.querySelectorAll('[data-lightbox]'));
-
-        // Create media array for this gallery (images and Vimeo videos)
-        const galleryMedia = galleryItems
-            .map(item => {
-                const img = item.querySelector('img');
-                const vimeoIframe = item.querySelector('iframe[src*="vimeo.com"]');
-
-                if (img) {
-                    return {
-                        type: 'image',
-                        src: img.src,
-                        alt: img.alt || ''
-                    };
-                } else if (vimeoIframe) {
-                    return {
-                        type: 'vimeo',
-                        src: vimeoIframe.src,
-                        alt: vimeoIframe.title || 'Video'
-                    };
-                }
-                return null;
-            })
-            .filter(item => item !== null);
-
-        // Add click handlers for this gallery's items
-        galleryItems.forEach((item, index) => {
-            item.addEventListener('click', (e) => {
-                // Don't open lightbox if clicking on play overlay (it stops propagation)
-                // All other clicks should open the lightbox
-                e.preventDefault();
-
-                // Set current gallery media and open lightbox
-                state.lightboxImages = galleryMedia;
-                openLightbox(index);
-            });
-        });
+    byId('menu-button').addEventListener('click', toggleMenu);
+    each(document.querySelectorAll('#menu a'), function (link) {
+        link.addEventListener('click', closeMenu);
     });
 
-    // Setup lightbox controls
-    const lightbox = document.getElementById('lightbox');
-    const closeBtn = document.getElementById('lightbox-close');
-    const prevBtn = document.getElementById('lightbox-prev');
-    const nextBtn = document.getElementById('lightbox-next');
+    setUpCards();
+    setUpViewer();
 
-    if (closeBtn) {
-        closeBtn.addEventListener('click', closeLightbox);
-    }
-
-    if (prevBtn) {
-        prevBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            showPreviousImage();
-        });
-    }
-
-    if (nextBtn) {
-        nextBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            showNextImage();
-        });
-    }
-
-    // Close on background click
-    if (lightbox) {
-        lightbox.addEventListener('click', (e) => {
-            if (e.target === lightbox) {
-                closeLightbox();
-            }
-        });
-    }
-
-    // Keyboard navigation
-    document.addEventListener('keydown', (e) => {
-        if (!state.isLightboxOpen) return;
-
-        switch (e.key) {
-            case 'Escape':
-                closeLightbox();
-                break;
-            case 'ArrowLeft':
-                showPreviousImage();
-                break;
-            case 'ArrowRight':
-                showNextImage();
-                break;
-        }
-    });
+    /* For check pictures: ?open=PROJECT opens a project on load */
+    var asked = new URLSearchParams(window.location.search).get('open');
+    var card = asked ? byId(asked) : null;
+    if (card && card.classList.contains('card')) { togglePanel(card); }
 }
 
-/**
- * Create Vimeo iframe element for lightbox
- * @param {Object} media - Media object with src (Vimeo iframe URL)
- * @returns {HTMLElement} Vimeo container element
- */
-function createLightboxVimeo(media) {
-    // Create responsive container for Vimeo in lightbox
-    const container = document.createElement('div');
-
-    // Calculate dimensions: 16:9 aspect ratio, max 90% of viewport
-    const maxWidth = window.innerWidth * 0.9;
-    const maxHeight = window.innerHeight * 0.9;
-
-    // Calculate actual dimensions maintaining 16:9 aspect ratio
-    let width = maxWidth;
-    let height = width / (16/9);
-
-    if (height > maxHeight) {
-        height = maxHeight;
-        width = height * (16/9);
-    }
-
-    container.style.cssText = `position:relative;width:${width}px;height:${height}px;`;
-
-    // Prepare Vimeo URL for lightbox: enable autoplay but ensure mobile compatibility
-    let vimeoSrc = media.src;
-    // Ensure autoplay=1 and muted=1 for consistent behavior
-    if (!vimeoSrc.includes('autoplay=')) {
-        vimeoSrc += (vimeoSrc.includes('?') ? '&' : '?') + 'autoplay=1';
-    }
-    if (!vimeoSrc.includes('muted=')) {
-        vimeoSrc += '&muted=1';
-    }
-    // Add playsinline for iOS
-    if (!vimeoSrc.includes('playsinline=')) {
-        vimeoSrc += '&playsinline=1';
-    }
-
-    // Create iframe
-    const iframe = document.createElement('iframe');
-    iframe.src = vimeoSrc;
-    iframe.frameBorder = '0';
-    iframe.allow = 'autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share';
-    iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
-    iframe.setAttribute('allowfullscreen', '');
-    iframe.setAttribute('playsinline', '');
-    iframe.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%;';
-    iframe.title = media.alt || 'Video';
-
-    // Prevent lightbox from closing when interacting with video
-    container.addEventListener('click', (e) => e.stopPropagation());
-
-    container.appendChild(iframe);
-    return container;
-}
-
-/**
- * Create image element for lightbox
- * @param {Object} media - Media object with src and alt
- * @returns {HTMLElement} Image element
- */
-function createLightboxImage(media) {
-    const img = document.createElement('img');
-    img.src = media.src;
-    img.alt = sanitizeHTML(media.alt || 'Gallery image');
-    return img;
-}
-
-/**
- * Open lightbox with specific media (image or Vimeo video)
- */
-function openLightbox(index) {
-    state.currentImageIndex = index;
-    state.isLightboxOpen = true;
-
-    const lightbox = document.getElementById('lightbox');
-    const content = document.getElementById('lightbox-content');
-
-    if (!lightbox || !content) return;
-
-    // Clear existing content
-    content.innerHTML = '';
-
-    const media = state.lightboxImages[index];
-
-    // Create and append appropriate media element
-    let mediaElement;
-    if (media.type === 'vimeo') {
-        mediaElement = createLightboxVimeo(media);
-    } else {
-        mediaElement = createLightboxImage(media);
-    }
-
-    content.appendChild(mediaElement);
-
-    lightbox.classList.add('active');
-    document.body.style.overflow = 'hidden';
-}
-
-/**
- * Close lightbox
- */
-function closeLightbox() {
-    const lightbox = document.getElementById('lightbox');
-    if (!lightbox) return;
-
-    // Clear content (this will remove any Vimeo iframes)
-    const content = document.getElementById('lightbox-content');
-    if (content) {
-        content.innerHTML = '';
-    }
-
-    lightbox.classList.remove('active');
-    document.body.style.overflow = '';
-    state.isLightboxOpen = false;
-}
-
-/**
- * Show next image in lightbox
- */
-function showNextImage() {
-    state.currentImageIndex = (state.currentImageIndex + 1) % state.lightboxImages.length;
-    updateLightboxImage();
-}
-
-/**
- * Show previous image in lightbox
- */
-function showPreviousImage() {
-    state.currentImageIndex = (state.currentImageIndex - 1 + state.lightboxImages.length) % state.lightboxImages.length;
-    updateLightboxImage();
-}
-
-/**
- * Update lightbox image or Vimeo video
- */
-function updateLightboxImage() {
-    const content = document.getElementById('lightbox-content');
-    if (!content) return;
-
-    // Clear existing content
-    content.innerHTML = '';
-
-    const media = state.lightboxImages[state.currentImageIndex];
-
-    // Create and append appropriate media element
-    let mediaElement;
-    if (media.type === 'vimeo') {
-        mediaElement = createLightboxVimeo(media);
-    } else {
-        mediaElement = createLightboxImage(media);
-    }
-
-    content.appendChild(mediaElement);
-}
-
-// ============================================================================
-// LANGUAGE TOGGLE (Placeholder for future implementation)
-// ============================================================================
-
-/**
- * Initialize language toggle
- */
-function initLanguageToggle() {
-    const toggleBtn = document.querySelector('.lang-toggle');
-    if (!toggleBtn) return;
-
-    toggleBtn.addEventListener('click', () => {
-        // Toggle language state
-        state.currentLang = state.currentLang === 'de' ? 'en' : 'de';
-
-        // Update button text
-        toggleBtn.textContent = state.currentLang === 'de' ? 'EN' : 'DE';
-        toggleBtn.setAttribute('data-lang', state.currentLang);
-
-        // Future: Load translated content here
-        console.log('Language switched to:', state.currentLang);
-
-        // Show notification (can be replaced with actual translation)
-        showLanguageNotification();
-    });
-}
-
-/**
- * Show language switch notification
- */
-function showLanguageNotification() {
-    // Simple notification - can be enhanced
-    const notification = document.createElement('div');
-    notification.style.cssText = `
-        position: fixed;
-        top: 80px;
-        right: 20px;
-        background: var(--accent-primary);
-        color: white;
-        padding: 1rem 1.5rem;
-        border-radius: 0.5rem;
-        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
-        z-index: 10000;
-        animation: slideIn 0.3s ease;
-    `;
-    notification.textContent = state.currentLang === 'en'
-        ? 'English version active'
-        : 'Deutsche Version aktiv';
-
-    document.body.appendChild(notification);
-
-    setTimeout(() => {
-        notification.style.animation = 'slideOut 0.3s ease';
-        setTimeout(() => notification.remove(), 300);
-    }, 2000);
-}
-
-// ============================================================================
-// COLLAPSIBLE SECTIONS
-// ============================================================================
-
-/**
- * Initialize collapsible sections for project details
- */
-function initCollapsible() {
-    const collapsibles = document.querySelectorAll('.collapsible-header');
-
-    collapsibles.forEach(header => {
-        header.addEventListener('click', function() {
-            const parent = this.parentElement;
-            parent.classList.toggle('active');
-        });
-    });
-}
-
-// ============================================================================
-// VIMEO VIDEO INTEGRATION
-// ============================================================================
-
-// Vimeo videos are embedded as iframes with autoplay/muted settings.
-// No custom player controls needed - Vimeo provides built-in controls.
-// Videos load on-demand through Vimeo's CDN for optimal performance.
-
-// ============================================================================
-// INITIALIZATION
-// ============================================================================
-
-/**
- * Initialize application when DOM is ready
- */
-document.addEventListener('DOMContentLoaded', function () {
-    debugLog('Initializing portfolio website...');
-
-    try {
-        // Initialize all features
-        initHeaderScroll();
-        initMobileMenu();
-        initSmoothScroll();
-        initLightbox();
-        initLanguageToggle();
-        initCollapsible();
-
-        debugLog('✓ Portfolio website initialized successfully');
-        debugLog('Features: Navigation, Mobile Menu, Lightbox, Language Toggle, Collapsible, Vimeo Videos');
-    } catch (error) {
-        logError('Initialization', error);
-        console.error('Failed to initialize portfolio. Please refresh the page.');
-    }
-});
-
-// Add CSS animations for notifications
-const style = document.createElement('style');
-style.textContent = `
-    @keyframes slideIn {
-        from {
-            transform: translateX(400px);
-            opacity: 0;
-        }
-        to {
-            transform: translateX(0);
-            opacity: 1;
-        }
-    }
-    @keyframes slideOut {
-        from {
-            transform: translateX(0);
-            opacity: 1;
-        }
-        to {
-            transform: translateX(400px);
-            opacity: 0;
-        }
-    }
-`;
-document.head.appendChild(style);
+document.addEventListener('DOMContentLoaded', start);
